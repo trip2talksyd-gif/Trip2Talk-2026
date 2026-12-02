@@ -221,11 +221,18 @@ export function navigateMapsUrl(
   return mapsUrlForSpot(row)
 }
 
+/** Local covers for headings whose library photo showed a different scene. */
+const LOCAL_COVER_BY_SLUG: Record<string, string> = {
+  'field-of-light-uluru': '/home/field-of-light.jpg',
+  'cradle-dove-lake': '/home/cradle-aurora-boatshed.jpg',
+}
+
 export function mergePhotoSpot(row: PhotoSpotRow): PhotoSpotDetail {
   const photo = galleryForPhotoId(row.photo_id)
   const galleryHero = photo ? photoSrc(photo) : null
-  const rawHero = row.hero_image_url || galleryHero
-  const rawThumb = row.thumbnail_url || rawHero
+  const localCover = LOCAL_COVER_BY_SLUG[row.slug]
+  const rawHero = localCover || row.hero_image_url || galleryHero
+  const rawThumb = localCover || row.thumbnail_url || rawHero
   return {
     ...row,
     photo,

@@ -15,13 +15,13 @@ export type HiHeading = {
 export const HOME_IMG = {
   heroPoster: '/home/hero-poster.webp',
   lovePaint: '/home/love-lightpaint.webp',
-  auroraCradle: '/home/tas-aurora-cradle.webp',
-  nightPortrait: '/home/night-portrait.webp',
+  auroraCradle: '/home/cradle-aurora-boatshed.jpg',
+  nightPortrait: '/home/aurora-guest.jpg',
   dawn: '/home/dawn-boathouse.webp',
   beach: '/home/beach-fun.webp',
   tasting: '/home/local-tasting.webp',
   sunsetTrio: '/home/sunset-trio.webp',
-  auroraPaint: '/home/aurora-lightpaint.webp',
+  auroraPaint: '/home/aurora-guest.jpg',
   couple: '/home/couple-portrait.webp',
   saen: '/home/kata-tjuta-saen.webp',
   uluruSunset: '/home/uluru-sunset.webp',
@@ -176,6 +176,29 @@ export const HOME_GALLERY = {
   } as HiHeading,
   seeGallery: { en: 'See the full gallery', th: 'ดูแกลเลอรีทั้งหมด' } as Bi,
   seeSpots: { en: 'Explore 101 photo spots', th: 'ดูพิกัดถ่ายภาพ 101 มุม' } as Bi,
+  /** Shown first so each caption is the place in the photo. */
+  featured: [
+    {
+      src: '/home/field-of-light.jpg',
+      caption: { en: 'Field of Light', th: 'Field of Light' },
+      alt: { en: 'Field of Light at Uluru under the Milky Way', th: 'Field of Light ที่อุลูรูใต้ทางช้างเผือก' },
+    },
+    {
+      src: '/home/uluru-milky-way.jpg',
+      caption: { en: 'Uluru', th: 'อุลูรู' },
+      alt: { en: 'Uluru under the Milky Way', th: 'อุลูรูใต้ทางช้างเผือก' },
+    },
+    {
+      src: '/home/aurora-guest.jpg',
+      caption: { en: 'Aurora light painting', th: 'วาดไฟใต้แสงออโรร่า' },
+      alt: { en: 'A guest light-painting under the aurora', th: 'แขกทริปวาดไฟใต้แสงออโรร่า' },
+    },
+    {
+      src: '/home/cradle-aurora-boatshed.jpg',
+      caption: { en: 'Cradle Mountain', th: 'เครเดิลเมาน์เทน' },
+      alt: { en: 'Aurora over the boatshed at Cradle Mountain', th: 'ออโรร่าเหนือโรงเรือที่เครเดิลเมาน์เทน' },
+    },
+  ] as { src: string; caption: Bi; alt: Bi }[],
 }
 
 export const HOME_REELS = {
@@ -186,8 +209,8 @@ export const HOME_REELS = {
   } as HiHeading,
   allOnYoutube: { en: 'All videos on YouTube', th: 'ดูคลิปทั้งหมดบน YouTube' } as Bi,
   clips: [
-    { src: '/trip-videos/Uluru_web.mp4', poster: HOME_IMG.uluruSunset, title: { en: 'Uluru', th: 'อุลูรู' }, sub: { en: 'Field of Light', th: 'Field of Light' }, length: '0:17' },
-    { src: '/trip-videos/Tasmania_cover_web.mp4', poster: HOME_IMG.tasmaniaPoster, title: { en: 'Tasmania', th: 'แทสเมเนีย' }, sub: { en: 'Cradle Mountain to Hobart', th: 'เครเดิลเมาน์เทน ถึงโฮบาร์ต' }, length: '0:47' },
+    { src: '/trip-videos/Uluru_web.mp4', poster: '/home/field-of-light.jpg', title: { en: 'Uluru', th: 'อุลูรู' }, sub: { en: 'Field of Light', th: 'Field of Light' }, length: '0:17' },
+    { src: '/trip-videos/Tasmania_cover_web.mp4', poster: '/home/cradle-aurora-boatshed.jpg', title: { en: 'Tasmania', th: 'แทสเมเนีย' }, sub: { en: 'Cradle Mountain to Hobart', th: 'เครเดิลเมาน์เทน ถึงโฮบาร์ต' }, length: '0:47' },
     { src: '/trip-videos/NZ02_web.mp4', poster: HOME_IMG.nzCliffs, title: { en: 'New Zealand', th: 'นิวซีแลนด์' }, sub: { en: 'South Island coast', th: 'ชายฝั่งเกาะใต้' }, length: '0:19' },
   ] as { src: string; poster: string; title: Bi; sub: Bi; length: string }[],
 }

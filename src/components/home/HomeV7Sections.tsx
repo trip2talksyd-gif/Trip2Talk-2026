@@ -276,25 +276,45 @@ const GALLERY_COUNT = 9
 
 export function GallerySection() {
   const pick = useBi()
-  const photos = GALLERY_PHOTOS.slice(0, GALLERY_COUNT)
+  const featured = HOME_GALLERY.featured
+  const photos = GALLERY_PHOTOS.slice(0, Math.max(0, GALLERY_COUNT - featured.length))
   if (photos.length === 0) return null
   return (
     <Bleed id="gallery" className="bg-cream-app pb-16 sm:pb-24">
       <Kicker text={HOME_GALLERY.kicker} />
       <HiTitle h={HOME_GALLERY.heading} />
       <div className="mt-7 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
-        {photos.map((p, i) => {
+        {featured.map((p, i) => {
           const feature = i === 0
           return (
             <Link
-              key={p.id}
+              key={p.src}
               to="/gallery"
               className={`relative block overflow-hidden rounded-xl bg-teal-soft ${
                 feature ? 'col-span-2 aspect-[16/9] md:row-span-2 md:aspect-square' : 'aspect-square'
               }`}
             >
               <img
-                src={photoThumbSrc(p, { width: feature ? 1080 : 560, quality: 70, format: 'webp' })}
+                src={p.src}
+                alt={pick(p.alt)}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.04]"
+              />
+              <span className="absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-full bg-teal-dark/70 px-2.5 py-0.5 font-thai text-[12px] text-cream/90">
+                {pick(p.caption)}
+              </span>
+            </Link>
+          )
+        })}
+        {photos.map((p) => (
+            <Link
+              key={p.id}
+              to="/gallery"
+              className="relative block aspect-square overflow-hidden rounded-xl bg-teal-soft"
+            >
+              <img
+                src={photoThumbSrc(p, { width: 560, quality: 70, format: 'webp' })}
                 alt={`${p.caption_en} / ${p.caption_th}`}
                 loading="lazy"
                 decoding="async"
@@ -304,8 +324,7 @@ export function GallerySection() {
                 {pick({ en: p.caption_en, th: p.caption_th })}
               </span>
             </Link>
-          )
-        })}
+        ))}
       </div>
       <div className="mt-5 flex flex-wrap gap-2.5">
         <Link to="/gallery" className="home-btn-ghost">
