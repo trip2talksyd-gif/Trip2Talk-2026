@@ -2,7 +2,7 @@ import sharp from 'sharp'
 import fs from 'fs'
 import path from 'path'
 
-const src = 'public/brand/trip2talk-logo-source.png'
+const src = 'public/brand/trip2talk-logo-photo-circle.png'
 const outDir = 'public'
 const brandDir = 'public/brand'
 fs.mkdirSync(brandDir, { recursive: true })
@@ -73,6 +73,8 @@ const sizes = [
   { file: 'favicon-16.png', size: 16 },
   { file: 'favicon-32.png', size: 32 },
   { file: 'apple-touch-icon.png', size: 180 },
+  { file: 'apple-touch-icon-120.png', size: 120 },
+  { file: 'apple-touch-icon-152.png', size: 152 },
   { file: 'icon-192.png', size: 192 },
   { file: 'icon-512.png', size: 512 },
 ]
@@ -117,7 +119,7 @@ for (const f of [
   'brand/trip2talk-logo-source.png',
   'brand/trip2talk-badge.png',
   'brand/trip2talk-badge.webp',
-  'brand/trip2talk-og.png',
+  'brand/trip2talk-og.jpg',
   'favicon-16.png',
   'favicon-32.png',
   'favicon.ico',

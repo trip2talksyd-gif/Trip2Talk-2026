@@ -521,7 +521,7 @@ export default function TripDetailPage() {
               <ul className="mt-2 space-y-2">
                 {details.highlights.en.map((h, i) => (
                   <li key={h} className="flex gap-2 text-sm text-ink/80">
-                    <span className="text-teal-600">·</span>
+                    <Camera className="mt-0.5 h-4 w-4 shrink-0 text-teal-600" strokeWidth={2.25} aria-hidden />
                     <span>
                       {h}
                       {details.highlights.th[i] && (
@@ -695,7 +695,7 @@ export default function TripDetailPage() {
                 {details.visaNote.th}
               </p>
               <Link
-                to="/photo-guide/nz-visa"
+                to="/learn/guides/nz-entry"
                 className="mt-3 inline-flex flex-col text-[12px] font-bold text-teal-700"
               >
                 <span>{visaGuideBi.en}</span>

@@ -114,16 +114,16 @@ test.describe('bilingual headings', () => {
     expect(thFont, `Thai must not inherit Bricolage: ${thFont}`).not.toMatch(/Bricolage/i)
   })
 
-  test('/spots list page keeps bilingual heading fonts', async ({ page }) => {
+  test('/spots opens the photo spots inside the travel guide', async ({ page }) => {
     await page.goto('/spots')
-    await expect(page).toHaveURL(/\/spots(?:\?|$)/)
-    await assertBiDisplayHeading(page, COPY.spots.en, COPY.spots.th)
+    await expect(page).toHaveURL(/\/learn\/places$/)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })
 
-  test('/discover is its own page with the photo-spot headline', async ({ page }) => {
+  test('/discover opens the photo spots inside the travel guide', async ({ page }) => {
     await page.goto('/discover')
-    expect(new URL(page.url()).pathname).toBe('/discover')
-    await assertBiDisplayHeading(page, COPY.discover.en, COPY.discover.th)
+    expect(new URL(page.url()).pathname).toBe('/learn/places')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   })
 
   test('trips listing BiDisplayHeading keeps both languages and correct fonts', async ({ page }) => {

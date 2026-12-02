@@ -69,18 +69,18 @@ const HUB_CARDS: {
     photoSrc: MOBILE_GUIDE_COVER,
   },
   {
-    to: '/photo-guide/nz-visa',
+    to: '/learn/guides/nz-entry',
     badgeEn: 'Thai passports',
     badgeTh: 'พาสปอร์ตไทย',
     badgeClass: 'bg-orange',
     tagEn: 'NZ Trips',
     tagTh: 'ทริปนิวซีแลนด์',
-    titleEn: 'New Zealand Visitor Visa — What Thai Passport Holders Need to Know',
-    titleTh: 'วีซ่านักท่องเที่ยวนิวซีแลนด์ — สิ่งที่ผู้ถือพาสปอร์ตไทยต้องรู้',
+    titleEn: 'New Zealand entry, by passport and status',
+    titleTh: 'เข้านิวซีแลนด์ แยกตามพาสปอร์ตและสถานะ',
     bodyEn:
-      'Thai passport holders need a full NZ Visitor Visa (not the simplified NZeTA) to enter New Zealand.',
+      'Thai passports, Australian temporary visas, Australian permanent residence, and Australian passports are different cases. Open the checked guide, then the official pages.',
     bodyTh:
-      'ผู้ถือพาสปอร์ตไทยต้องขอวีซ่านักท่องเที่ยวนิวซีแลนด์แบบเต็มรูปแบบ (ไม่ใช่ NZeTA)',
+      'พาสปอร์ตไทย วีซ่าชั่วคราวออสเตรเลีย Australian PR และพาสปอร์ตออสเตรเลียเป็นคนละกรณี เปิดคู่มือที่ตรวจแล้ว แล้วเปิดหน้าทางการ',
     photoId: 'nz-013',
   },
 ] as const

@@ -17,8 +17,8 @@ export type TripDetailContent = {
 }
 
 const NZ_VISA_NOTE: BilingualText = {
-  en: 'Non-Australian PR/citizens are responsible for their own NZ visa (NZeTA). If you’d like our team to apply for the online visa on your behalf, the service fee is $100 AUD plus the actual visa cost.',
-  th: 'ลูกทริปที่ไม่ได้ถือ PR หรือสัญชาติออสเตรเลีย ต้องดำเนินการขอวีซ่านิวซีแลนด์ (NZeTA) เอง หากต้องการให้ทีมงานช่วยขอวีซ่าออนไลน์ให้ คิดค่าบริการเพิ่ม $100 AUD บวกค่าวีซ่าจริง',
+  en: 'You arrange your own New Zealand entry permission. The rule depends on your passport and status, including Australian permanent residence versus a temporary Australian visa. Read the entry guide, then the official pages, before you book. This note is not an approval and it has no visa fee.',
+  th: 'คุณจัดการเอกสารเข้าเมืองนิวซีแลนด์เอง ข้อกำหนดขึ้นกับพาสปอร์ตและสถานะ รวมถึงการแยก Australian PR ออกจากวีซ่าชั่วคราวของออสเตรเลีย อ่านคู่มือเข้าเมืองแล้วเปิดหน้าทางการก่อนจอง ข้อความนี้ไม่ใช่การรับรองผล และไม่ได้ระบุค่าวีซ่า',
 }
 
 export const TRIP_DETAILS: Record<string, TripDetailContent> = {
@@ -145,7 +145,7 @@ export const TRIP_DETAILS: Record<string, TripDetailContent> = {
         'International/domestic flights (we coordinate booking)',
         'Meals',
         'Travel insurance',
-        'NZ visa / NZeTA for non-Australian PR/citizens (optional $100 AUD apply-on-behalf + visa cost)',
+        'New Zealand entry permission is your own responsibility and depends on your passport and status',
         'Milford Sound cruise (approx $120-130 AUD)',
         'Skyline Queenstown gondola',
       ],
@@ -153,7 +153,7 @@ export const TRIP_DETAILS: Record<string, TripDetailContent> = {
         'ตั๋วเครื่องบิน (เราช่วยจอง)',
         'ค่าอาหาร',
         'ประกันการเดินทาง',
-        'วีซ่านิวซีแลนด์ (NZeTA) สำหรับผู้ที่ไม่มี PR/สัญชาติออสเตรเลีย (บริการช่วยขอออนไลน์ $100 AUD + ค่าวีซ่าจริง — ไม่บังคับ)',
+        'เอกสารเข้าเมืองนิวซีแลนด์เป็นหน้าที่ของผู้เดินทาง และขึ้นกับพาสปอร์ตกับสถานะ',
         'ค่าล่องเรือ Milford Sound (ประมาณ $120-130 AUD)',
         'ค่าขึ้นกระเช้า Skyline Queenstown',
       ],
@@ -212,14 +212,14 @@ export const TRIP_DETAILS: Record<string, TripDetailContent> = {
         'All meals',
         'Personal travel insurance',
         'Optional private room upgrade ($150–$350 AUD/night — request before departure)',
-        'NZ visa / NZeTA for non-Australian PR/citizens (optional $100 AUD apply-on-behalf + visa cost)',
+        'New Zealand entry permission is your own responsibility and depends on your passport and status',
       ],
       th: [
         'ตั๋วบินระหว่างประเทศ และในประเทศ Auckland → Christchurch (จองเอง — ในประเทศมักราว AUD 100–150)',
         'อาหารทุกมื้อ',
         'ประกันการเดินทางส่วนตัว',
         'อัปเกรดห้องส่วนตัว ($150–350 AUD ต่อคืน — กรุณาแจ้งก่อนออกเดินทาง)',
-        'วีซ่านิวซีแลนด์ (NZeTA) สำหรับผู้ที่ไม่มี PR/สัญชาติออสเตรเลีย (บริการช่วยขอออนไลน์ $100 AUD + ค่าวีซ่าจริง — ไม่บังคับ)',
+        'เอกสารเข้าเมืองนิวซีแลนด์เป็นหน้าที่ของผู้เดินทาง และขึ้นกับพาสปอร์ตกับสถานะ',
       ],
     },
     accommodationNote: {

@@ -41,10 +41,10 @@ export default function BrandLogo({
   const px = SIZE_PX[size]
   const ring =
     tone === 'dark'
-      ? 'ring-2 ring-white/85 shadow-[0_0_0_1px_rgba(255,255,255,0.25),0_4px_14px_-4px_rgba(0,0,0,0.55)]'
+      ? 'shadow-[0_4px_14px_-4px_rgba(0,0,0,0.55)]'
       : tone === 'light'
-        ? 'ring-1 ring-black/10 shadow-sm'
-        : 'ring-2 ring-white/70 shadow-[0_2px_10px_-2px_rgba(0,0,0,0.35)]'
+        ? 'shadow-sm'
+        : 'shadow-[0_2px_10px_-2px_rgba(0,0,0,0.35)]'
 
   return (
     <span className={`inline-flex min-w-0 items-center gap-2 ${className}`}>
@@ -56,7 +56,7 @@ export default function BrandLogo({
           width={px}
           height={px}
           decoding="async"
-          className={`shrink-0 rounded-full bg-black object-cover ${ring}`}
+          className={`shrink-0 rounded-full object-cover ${ring}`}
           style={{ width: px, height: px }}
         />
       </picture>

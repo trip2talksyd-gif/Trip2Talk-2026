@@ -15,6 +15,7 @@ export type TranslationKey =
   | 'nav.account'
   | 'nav.photoGuide'
   | 'nav.help'
+  | 'nav.backToApp'
   | 'btn.bookNow'
   | 'btn.exploreTrips'
   | 'btn.viewTrip'
@@ -655,6 +656,7 @@ const en: Map = {
   'nav.account': 'Account',
   'nav.photoGuide': 'Photo Guide',
   'nav.help': 'Help',
+  'nav.backToApp': 'Back to the app',
   'btn.bookNow': 'Book Now',
   'btn.exploreTrips': 'Explore Trips',
   'btn.viewTrip': 'View Trip',
@@ -1355,6 +1357,7 @@ const th: Map = {
   'nav.account': 'บัญชี',
   'nav.photoGuide': 'คู่มือถ่ายภาพ',
   'nav.help': 'ช่วยเหลือ',
+  'nav.backToApp': 'กลับหน้าแอป',
   'btn.bookNow': 'จองเลย',
   'btn.exploreTrips': 'ดูทริปทั้งหมด',
   'btn.viewTrip': 'ดูทริป',

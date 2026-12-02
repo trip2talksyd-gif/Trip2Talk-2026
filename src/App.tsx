@@ -10,10 +10,7 @@ import CalendarPage from './pages/public/CalendarPage'
 import GalleryPage from './pages/public/GalleryPage'
 import PricingPage from './pages/public/PricingPage'
 import AboutPage from './pages/public/AboutPage'
-const DiscoverPage = lazy(() => import('./pages/public/DiscoverPage'))
 import HomePage from './pages/public/HomePage'
-const SpotsPage = lazy(() => import('./pages/public/SpotsPage'))
-const SpotDetailPage = lazy(() => import('./pages/public/SpotDetailPage'))
 import ExperiencePage from './pages/public/ExperiencePage'
 import WaiverPage from './pages/public/WaiverPage'
 import CustomerWaiverPage from './pages/public/CustomerWaiverPage'
@@ -25,11 +22,19 @@ import FavoritesPage from './pages/public/FavoritesPage'
 import MyTripPage from './pages/public/MyTripPage'
 import AccountPage from './pages/public/AccountPage'
 import LineGuidePage from './pages/public/LineGuidePage'
+import LearnLayout from './components/learn/LearnLayout'
+import LearnHomePage from './pages/learn/LearnHomePage'
+import LearnGuidesPage from './pages/learn/LearnGuidesPage'
+import LearnGuidePage from './pages/learn/LearnGuidePage'
+import LearnPlacesPage from './pages/learn/LearnPlacesPage'
+import LearnPlacePage from './pages/learn/LearnPlacePage'
+import LearnPlanPage from './pages/learn/LearnPlanPage'
+import LearnPreviewPage from './pages/learn/LearnPreviewPage'
+import LearnSpotAlias from './pages/learn/LearnSpotAlias'
 import PhotoGuideHubPage from './pages/public/PhotoGuideHubPage'
 import PosingGuidePage from './pages/public/PosingGuidePage'
 import CameraGuidePage from './pages/public/CameraGuidePage'
 import MobileGuidePage from './pages/public/MobileGuidePage'
-import NzVisaGuidePage from './pages/public/NzVisaGuidePage'
 import {
   CancellationPage,
   HelpSupportPage,
@@ -67,13 +72,22 @@ export function AppRoutes() {
       <CanonicalPathRepair />
       <ScrollToTop />
       <Routes>
+        <Route path="learn" element={<LearnLayout />}>
+          <Route index element={<LearnHomePage />} />
+          <Route path="guides" element={<LearnGuidesPage />} />
+          <Route path="guides/:slug" element={<LearnGuidePage />} />
+          <Route path="places" element={<LearnPlacesPage />} />
+          <Route path="places/:slug" element={<LearnPlacePage />} />
+          <Route path="plan" element={<LearnPlanPage />} />
+          <Route path="preview" element={<LearnPreviewPage />} />
+        </Route>
+        <Route path="discover" element={<Navigate to="/learn/places" replace />} />
+        <Route path="discover/spot/:id" element={<LearnSpotAlias />} />
+        <Route path="spots" element={<Navigate to="/learn/places" replace />} />
+        <Route path="spots/:slug" element={<LearnSpotAlias />} />
+        <Route path="photo-spots" element={<Navigate to="/learn/places" replace />} />
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="discover" element={<DiscoverPage />} />
-          <Route path="discover/spot/:id" element={<SpotDetailPage />} />
-          <Route path="spots" element={<SpotsPage />} />
-          <Route path="spots/:slug" element={<SpotDetailPage />} />
-          <Route path="photo-spots" element={<Navigate to="/discover" replace />} />
           <Route path="experience" element={<ExperiencePage />} />
           <Route path="trips" element={<TripsPage />} />
           <Route path="trips/:tripCode" element={<TripDetailPage />} />
@@ -98,8 +112,8 @@ export function AppRoutes() {
           <Route path="photo-guide/posing" element={<PosingGuidePage />} />
           <Route path="photo-guide/camera" element={<CameraGuidePage />} />
           <Route path="photo-guide/mobile" element={<MobileGuidePage />} />
-          <Route path="photo-guide/nz-visa" element={<NzVisaGuidePage />} />
-          <Route path="photo-guide/nzeta" element={<Navigate to="/photo-guide/nz-visa" replace />} />
+          <Route path="photo-guide/nz-visa" element={<Navigate to="/learn/guides/nz-entry" replace />} />
+          <Route path="photo-guide/nzeta" element={<Navigate to="/learn/guides/nz-entry" replace />} />
           <Route path="terms" element={<TermsPage />} />
           <Route path="privacy" element={<PrivacyPage />} />
           <Route path="cancellation" element={<CancellationPage />} />
