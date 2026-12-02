@@ -137,20 +137,22 @@ export default function LearnLayout() {
       </main>
 
       <nav
-        className="shrink-0 bg-[#31594d] px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-2 md:hidden"
+        className="shrink-0 bg-transparent px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2 md:hidden"
         aria-label={lang === 'th' ? 'เมนูล่าง' : 'Bottom menu'}
       >
-        <ul className="mx-auto flex max-w-lg items-center justify-around">
+        <ul className="mx-auto flex max-w-lg items-center gap-1 rounded-[22px] border border-white/20 bg-black/40 p-1.5 shadow-[0_18px_40px_-24px_rgba(0,0,0,.75)] backdrop-blur-xl">
           {NAV.map((item) => (
-            <li key={item.to}>
+            <li key={item.to} className="min-w-0 flex-1">
               <NavLink
                 to={item.to}
                 end={item.end}
-                  className={({ isActive }) =>
-                  `flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-2xl px-2 text-[11px] font-semibold leading-none ${isActive ? 'bg-[#f4b836] text-[#1c2a26]' : 'text-[#f7f3df]'}`
+                className={({ isActive }) =>
+                  `flex min-h-12 flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-[11px] font-bold leading-none ${
+                    isActive ? 'bg-[#ffe14a] text-[#14221c]' : 'bg-white/90 text-[#14221c]'
+                  }`
                 }
               >
-                <LearnIcon icon={NAV_ICONS[item.to]} />
+                <LearnIcon icon={NAV_ICONS[item.to]} className="h-4 w-4 stroke-[1.75]" />
                 {lang === 'th' ? item.th : item.en}
               </NavLink>
             </li>

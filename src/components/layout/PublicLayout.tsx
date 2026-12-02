@@ -1,5 +1,5 @@
 import { Suspense } from 'react'
-import { Link, NavLink, Outlet } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { ArrowLeft, Menu, User, X } from 'lucide-react'
 import { useState } from 'react'
 import { useLang } from '../../hooks/useLang'
@@ -36,27 +36,32 @@ const desktopNavOrder = [
 export default function PublicLayout() {
   const { t, setLang, lang } = useLang()
   const [menuOpen, setMenuOpen] = useState(false)
+  const onHome = useLocation().pathname === '/'
 
   return (
     <>
       <PublicRouteSeo />
-    <div className="flex h-full max-h-full flex-col overflow-hidden bg-cream pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
+    <div className="relative flex h-full max-h-full flex-col overflow-hidden bg-cream pl-[env(safe-area-inset-left)] pr-[env(safe-area-inset-right)]">
       <OfflineBanner />
 
       <header
-        className="z-50 shrink-0 border-b border-line bg-card/95 pt-[env(safe-area-inset-top)] backdrop-blur"
+        className={
+          onHome
+            ? 'absolute inset-x-0 top-0 z-50 border-b border-white/15 bg-black/30 pt-[env(safe-area-inset-top)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18)] backdrop-blur-md'
+            : 'z-50 shrink-0 border-b border-line bg-card/95 pt-[env(safe-area-inset-top)] backdrop-blur'
+        }
       >
         <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10 lg:py-[18px]">
           <Link
             to="/"
-            className="flex min-w-0 items-center gap-2 font-thai text-base font-bold text-teal-800 sm:gap-2.5 sm:text-lg"
+            className={`flex min-w-0 items-center gap-2 font-thai text-base font-bold sm:gap-2.5 sm:text-lg ${onHome ? 'text-white' : 'text-teal-800'}`}
           >
             <BrandLogo
               size="xl"
-              tone="light"
+              tone={onHome ? 'dark' : 'light'}
               withWordmark
               decorative
-              wordmarkClassName="text-teal-800"
+              wordmarkClassName={onHome ? 'text-white' : 'text-teal-800'}
             />
           </Link>
 
@@ -71,7 +76,13 @@ export default function PublicLayout() {
                   end={to === '/'}
                   className={({ isActive }) =>
                     `text-[12.5px] font-semibold leading-snug transition-colors ${
-                      isActive ? 'text-teal-700' : 'text-ink-soft hover:text-ink'
+                      onHome
+                        ? isActive
+                          ? 'text-[#ffe14a]'
+                          : 'text-white/85 hover:text-white'
+                        : isActive
+                          ? 'text-teal-700'
+                          : 'text-ink-soft hover:text-ink'
                     }`
                   }
                 >
@@ -84,14 +95,22 @@ export default function PublicLayout() {
             <div
               role="group"
               aria-label="Language"
-              className="inline-flex rounded-full border border-line bg-mint-100 p-[3px] text-[10px] font-bold"
+              className={`inline-flex rounded-full border p-[3px] text-[10px] font-bold ${
+                onHome ? 'border-white/30 bg-white/15 backdrop-blur-xl' : 'border-line bg-mint-100'
+              }`}
             >
               <button
                 type="button"
                 onClick={() => setLang('en')}
                 aria-pressed={lang === 'en'}
                 className={`rounded-full px-2.5 py-1 transition-colors ${
-                  lang === 'en' ? 'bg-teal-500 text-cream' : 'text-teal-800'
+                  lang === 'en'
+                    ? onHome
+                      ? 'bg-white text-[#14221c]'
+                      : 'bg-teal-500 text-cream'
+                    : onHome
+                      ? 'text-white'
+                      : 'text-teal-800'
                 }`}
               >
                 EN
@@ -101,23 +120,31 @@ export default function PublicLayout() {
                 onClick={() => setLang('th')}
                 aria-pressed={lang === 'th'}
                 className={`rounded-full px-2.5 py-1 transition-colors ${
-                  lang === 'th' ? 'bg-teal-500 text-cream' : 'text-teal-800'
+                  lang === 'th'
+                    ? onHome
+                      ? 'bg-white text-[#14221c]'
+                      : 'bg-teal-500 text-cream'
+                    : onHome
+                      ? 'text-white'
+                      : 'text-teal-800'
                 }`}
               >
                 TH
               </button>
             </div>
 
-            <ShareButton />
+            <ShareButton tone={onHome ? 'hero' : 'header'} />
 
             <NavLink
               to="/account"
               aria-label={t('nav.account')}
               className={({ isActive }) =>
                 `rounded-editorial p-2 ${
-                  isActive
-                    ? 'text-teal-700'
-                    : 'text-ink-soft hover:bg-mint-100 hover:text-ink'
+                  onHome
+                    ? 'text-white hover:bg-white/10'
+                    : isActive
+                      ? 'text-teal-700'
+                      : 'text-ink-soft hover:bg-mint-100 hover:text-ink'
                 }`
               }
             >
@@ -127,7 +154,14 @@ export default function PublicLayout() {
             {/* Wrapper owns the breakpoint: .nav-cta sets display:block outside
                 Tailwind's layers, so `hidden` on the link itself loses. */}
             <span className="hidden sm:block">
-              <Link to="/trips" className="nav-cta !px-5 !py-2.5 !text-[11.5px]">
+              <Link
+                to="/trips"
+                className={
+                  onHome
+                    ? 'inline-flex min-h-10 items-center rounded-full bg-[#ffe14a] px-4 text-[13px] font-bold text-[#14221c]'
+                    : 'nav-cta !px-5 !py-2.5 !text-[11.5px]'
+                }
+              >
                 {t('btn.bookNow')}
               </Link>
             </span>
@@ -135,7 +169,7 @@ export default function PublicLayout() {
             <button
               type="button"
               onClick={() => setMenuOpen((o) => !o)}
-              className="rounded-editorial p-2 text-ink hover:bg-mint-100 lg:hidden"
+              className={`rounded-editorial p-2 lg:hidden ${onHome ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-mint-100'}`}
               aria-label="Menu"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -145,7 +179,11 @@ export default function PublicLayout() {
 
         <Link
           to="/learn"
-          className="flex min-h-11 items-center justify-center gap-2 bg-[#31594d] px-4 text-sm font-bold text-white"
+          className={`flex min-h-11 items-center justify-center gap-2 px-4 text-sm font-bold ${
+            onHome
+              ? 'border-t border-white/15 bg-white/10 text-white backdrop-blur-xl'
+              : 'bg-[#31594d] text-white'
+          }`}
         >
           <ArrowLeft className="h-4 w-4" aria-hidden />
           {t('nav.backToApp')}
@@ -185,7 +223,7 @@ export default function PublicLayout() {
       </header>
 
       <div className="app-scroll" data-app-scroll>
-        <main className="mx-auto w-full max-w-[1280px] flex-1 px-4 pb-0 pt-4 text-ink sm:px-6 lg:px-10">
+        <main className={`mx-auto w-full max-w-[1280px] flex-1 px-4 pb-0 text-ink sm:px-6 lg:px-10 ${onHome ? 'pt-0' : 'pt-4'}`}>
           <Suspense fallback={null}>
             <Outlet />
           </Suspense>

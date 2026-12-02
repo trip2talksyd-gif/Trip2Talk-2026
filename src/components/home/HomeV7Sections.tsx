@@ -31,7 +31,7 @@ import TripCoverImage from '../trips/TripCoverImage'
 import type { Tour } from '../../types/tour'
 
 
-type Tone = 'light' | 'dark'
+type Tone = 'light' | 'dark' | 'bright'
 
 
 /* ------------------------------------------------------------------ */
@@ -81,11 +81,11 @@ export function HiTitle({
   center?: boolean
 }) {
   const { lang } = useLang()
-  const hiColor = tone === 'dark' ? 'text-orange-soft' : 'text-orange-deep'
-  const subColor = tone === 'dark' ? 'text-cream/70' : 'text-ink-soft'
+  const hiColor = tone === 'bright' ? 'text-[#ffe14a]' : tone === 'dark' ? 'text-orange-soft' : 'text-orange-deep'
+  const subColor = tone === 'dark' || tone === 'bright' ? 'text-white/80' : 'text-ink-soft'
   const mainSize =
     size === 'hero'
-      ? 'text-[34px] sm:text-[46px] lg:text-[60px]'
+      ? 'text-[40px] sm:text-[56px] lg:text-[72px]'
       : size === 'band'
         ? 'text-[22px] sm:text-[28px] lg:text-[34px]'
         : 'text-[26px] sm:text-[34px] lg:text-[40px]'
@@ -95,7 +95,9 @@ export function HiTitle({
     <span
       lang="th"
       className={`block font-serif ${
-        lang === 'th' ? `${mainSize} font-light leading-[1.3]` : `${subSize} mt-1.5 font-light leading-normal ${subColor}`
+        lang === 'th'
+          ? `${mainSize} ${tone === 'bright' ? 'font-semibold leading-[1.08] text-white' : 'font-light leading-[1.3]'}`
+          : `${subSize} mt-1.5 font-light leading-normal ${subColor}`
       }`}
     >
       {h.th.pre}
@@ -108,7 +110,7 @@ export function HiTitle({
       lang="en"
       className={`block font-display ${
         lang === 'en'
-          ? `${mainSize} font-semibold leading-[1.1] tracking-[-0.025em]`
+          ? `${mainSize} font-semibold leading-[1.02] tracking-[-0.03em] ${tone === 'bright' ? 'text-white' : ''}`
           : `${subSize} mt-1.5 font-semibold tracking-[-0.01em] ${subColor}`
       }`}
     >
