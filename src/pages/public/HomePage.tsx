@@ -4,7 +4,6 @@
  * The photo-spot discovery map that used to live here is now at /discover.
  */
 import { Play } from 'lucide-react'
-import HeroVideo from '../../components/home/HeroVideo'
 import {
   DaySection,
   FinalSection,
@@ -17,7 +16,7 @@ import {
   WhySection,
 } from '../../components/home/HomeV7Sections'
 import { useBi, useHomeTours } from '../../components/home/homeV7Hooks'
-import { HOME_HERO } from '../../data/homeContent'
+import { HOME_GALLERY, HOME_HERO } from '../../data/homeContent'
 import { useLang } from '../../hooks/useLang'
 import JsonLd from '../../components/seo/JsonLd'
 import { homeStructuredData } from '../../components/seo/structuredData'
@@ -25,11 +24,18 @@ import { homeStructuredData } from '../../components/seo/structuredData'
 function HomeHero() {
   const pick = useBi()
   const { lang } = useLang()
+  const heroPhoto = HOME_GALLERY.featured[0]
   return (
     <section className="relative -mx-4 -mt-4 overflow-hidden bg-teal-dark text-cream sm:-mx-6 lg:-mx-10">
       <div className="relative grid min-h-[min(88svh,780px)] grid-cols-1 grid-rows-1">
         <div className="relative col-start-1 row-start-1 overflow-hidden">
-          <HeroVideo />
+          <img
+            src={heroPhoto.src}
+            alt={pick(heroPhoto.alt)}
+            className="absolute inset-0 h-full w-full object-cover object-center"
+            decoding="async"
+            fetchPriority="high"
+          />
           <div
             className="pointer-events-none absolute inset-0"
             style={{
