@@ -85,7 +85,9 @@ export function HiTitle({
   const subColor = tone === 'dark' || tone === 'bright' ? 'text-white/80' : 'text-ink-soft'
   const mainSize =
     size === 'hero'
-      ? 'text-[40px] sm:text-[56px] lg:text-[72px]'
+      ? tone === 'bright'
+        ? 'text-[28px] sm:text-[34px] lg:text-[40px]'
+        : 'text-[40px] sm:text-[56px] lg:text-[72px]'
       : size === 'band'
         ? 'text-[22px] sm:text-[28px] lg:text-[34px]'
         : 'text-[26px] sm:text-[34px] lg:text-[40px]'

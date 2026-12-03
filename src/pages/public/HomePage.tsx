@@ -54,7 +54,7 @@ function HomeHero({ nextDate }: { nextDate: string | null }) {
 
         <div className="relative z-10 col-start-1 row-start-1 flex items-end">
           <div className="mx-auto w-full max-w-[1180px] px-5 pb-8 pt-36 sm:px-6 lg:px-10 lg:pb-12">
-            <div className="max-w-[12ch] sm:max-w-[14ch]">
+            <div className="max-w-xl">
               <HiTitle h={HOME_HERO.heading} as="h1" tone="bright" size="hero" />
             </div>
 
