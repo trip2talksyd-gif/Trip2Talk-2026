@@ -6,6 +6,7 @@ import { writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
+import { assertToursHttp, requireSupabasePublicEnv, selectActiveTrips, sitemapLocs } from './publicTrips.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ORIGIN = 'https://www.trip2talk.com.au'
@@ -36,26 +37,20 @@ function str(value) {
   return String(value).trim()
 }
 
-function activeTrips(rows, today) {
-  return rows
+function describeTrips(rows, today) {
+  return selectActiveTrips(rows, today)
     .map((row) => {
       const departure = str(row.departure_date) || str(row.next_date)
       const price = Number(row.price_aud ?? row.price_standard)
       return {
         code: str(row.trip_code),
         name: str(row.name_en) || str(row.trip_code),
-        status: str(row.status).toLowerCase(),
         departure,
         price: Number.isFinite(price) ? price : 0,
         updated: str(row.updated_at) || str(row.created_at),
       }
     })
-    .filter((trip) => {
-      if (!trip.code) return false
-      if (!['confirmed', 'published', 'active'].includes(trip.status)) return false
-      if (!/^\d{4}-\d{2}-\d{2}/.test(trip.departure)) return false
-      return trip.departure.slice(0, 10) >= today
-    })
+    .filter((trip) => trip.code)
     .sort((a, b) => a.departure.localeCompare(b.departure))
 }
 
@@ -67,23 +62,15 @@ async function main() {
   const env = loadEnv('production', root, '')
   const url = env.VITE_SUPABASE_URL?.trim()
   const key = env.VITE_SUPABASE_ANON_KEY?.trim()
-  if (!url || !key) throw new Error('generate-public-seo: missing Supabase env')
+  requireSupabasePublicEnv(url, key, 'generate-public-seo')
 
   const res = await fetch(`${url}/rest/v1/tours?select=*`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
   })
-  if (!res.ok) throw new Error(`generate-public-seo: tours ${res.status}`)
-  const trips = activeTrips(await res.json(), sydneyToday())
+  assertToursHttp(res.ok, res.status, 'generate-public-seo')
   const today = sydneyToday()
-
-  const urls = [
-    ...STATIC.map((item) => ({ loc: `${ORIGIN}${item.path === '/' ? '/' : item.path}`, lastmod: today, priority: item.priority })),
-    ...trips.map((trip) => ({
-      loc: `${ORIGIN}/trips/${encodeURIComponent(trip.code)}`,
-      lastmod: trip.updated.slice(0, 10) || today,
-      priority: '0.8',
-    })),
-  ]
+  const trips = describeTrips(await res.json(), today)
+  const urls = sitemapLocs(trips, ORIGIN, today, STATIC)
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -101,6 +88,7 @@ ${urls
     `Website: ${ORIGIN}/`,
     '',
     '## Open trips',
+    ...(trips.length === 0 ? ['- No trips are on sale.'] : []),
     ...trips.map((trip) => {
       const price = trip.price > 0 ? `from AUD ${trip.price}` : 'price on the trip page'
       return `- [${trip.name}](${ORIGIN}/trips/${encodeURIComponent(trip.code)}) — ${price}, departs ${trip.departure.slice(0, 10)}`

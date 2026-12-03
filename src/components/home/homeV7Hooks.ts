@@ -1,9 +1,10 @@
 /** Shared hooks/constants for homepage v7 (kept separate for React fast refresh). */
-import { useEffect, useState } from 'react'
+import { useContext, useEffect, useState } from 'react'
 import { useLang } from '../../hooks/useLang'
 import type { Bi } from '../../data/homeContent'
 import { SOCIAL_PROFILES } from '../../data/contactChannels'
 import { fetchAllTours, sortToursForListing } from '../../lib/toursApi'
+import { PrerenderToursContext } from '../../prerender/sink'
 import type { Tour } from '../../types/tour'
 
 export const YOUTUBE_URL =
@@ -52,7 +53,9 @@ function homeTripList(rows: Tour[]): Tour[] {
 
 /** Loads public catalog trips once; shared by Trips + stats. */
 export function useHomeTours() {
-  const [tours, setTours] = useState<Tour[] | null>(null)
+  const seeded = useContext(PrerenderToursContext)
+  // An empty seeded list is a real off-sale catalog, not a page that is still loading.
+  const [tours, setTours] = useState<Tour[] | null>(seeded == null ? null : homeTripList(seeded))
   const [failed, setFailed] = useState(false)
   useEffect(() => {
     let cancelled = false

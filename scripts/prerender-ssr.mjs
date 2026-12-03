@@ -6,6 +6,7 @@ import { readFileSync, mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { loadEnv } from 'vite'
+import { assertToursHttp, prerenderPaths, requireSupabasePublicEnv, selectActiveTrips } from './publicTrips.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
@@ -73,29 +74,14 @@ async function activeRows() {
   const env = loadEnv('production', root, '')
   const url = env.VITE_SUPABASE_URL?.trim()
   const key = env.VITE_SUPABASE_ANON_KEY?.trim()
-  if (!url || !key) {
-    throw new Error('prerender: VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are required. Refusing to ship empty pages.')
-  }
+  requireSupabasePublicEnv(url, key, 'prerender')
   const res = await fetch(`${url}/rest/v1/tours?select=*`, {
     headers: { apikey: key, Authorization: `Bearer ${key}` },
   })
-  if (!res.ok) {
-    throw new Error(`prerender: Supabase tours fetch failed (${res.status}). Refusing to ship empty pages.`)
-  }
+  assertToursHttp(res.ok, res.status, 'prerender')
   const rows = await res.json()
-  if (!Array.isArray(rows)) throw new Error('prerender: tours response was not a list')
-  const today = sydneyToday()
-  const active = rows.filter((row) => {
-    const status = String(row.status ?? '').toLowerCase()
-    const departure = String(row.departure_date ?? row.next_date ?? '')
-    if (!['confirmed', 'published', 'active'].includes(status)) return false
-    if (!/^\d{4}-\d{2}-\d{2}/.test(departure)) return false
-    return departure.slice(0, 10) >= today
-  })
-  if (active.length === 0) {
-    throw new Error('prerender: no active trips returned from Supabase. Refusing to ship empty pages.')
-  }
-  return active
+  // Zero on-sale trips is a valid catalog. Do not invent detail pages for it.
+  return selectActiveTrips(rows, sydneyToday())
 }
 
 async function main() {
@@ -103,8 +89,7 @@ async function main() {
   const template = readFileSync(path.join(dist, 'index.html'), 'utf8')
   const serverEntry = pathToFileURL(path.join(dist, 'server', 'entry-server.js')).href
   const { render } = await import(serverEntry)
-  const paths = [...STATIC, ...rows.map((row) => `/trips/${encodeURIComponent(String(row.trip_code))}`)]
-  const ordered = [...new Set(paths.filter((p) => p !== '/')), '/']
+  const ordered = prerenderPaths(rows, STATIC)
   for (const routePath of ordered) {
     const { html, head } = render(routePath, rows)
     if (!html.includes('<h1')) throw new Error(`prerender: no h1 for ${routePath}`)

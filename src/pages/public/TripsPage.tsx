@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import {
   CalendarDays,
@@ -20,6 +20,7 @@ import { TripCardSkeleton } from '../../components/ui/Skeleton'
 import { PageError } from '../../components/ui/PageError'
 import type { TranslationKey } from '../../i18n/translations'
 import { preferSquareCardCheckout } from '../../lib/preferredPayment'
+import { PrerenderToursContext } from '../../prerender/sink'
 
 type Filter = 'all' | TripType
 
@@ -47,10 +48,12 @@ export default function TripsPage() {
   const initialFilter: Filter =
     typeParam && VALID_TYPES.includes(typeParam as TripType) ? (typeParam as TripType) : 'all'
 
-  const [tours, setTours] = useState<Tour[]>([])
+  const seeded = useContext(PrerenderToursContext)
+  const [tours, setTours] = useState<Tour[]>(seeded ?? [])
   const [filter, setFilter] = useState<Filter>(initialFilter)
   const [query, setQuery] = useState(qParam)
-  const [loading, setLoading] = useState(true)
+  // A seeded empty catalog renders the empty state during prerender instead of a loading skeleton.
+  const [loading, setLoading] = useState(seeded == null)
   const [error, setError] = useState('')
 
   const errorMsg = tt('common.error')
