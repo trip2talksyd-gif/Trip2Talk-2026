@@ -54,10 +54,11 @@ export default function TripPricingCard({
           <p className="text-sm font-bold text-ink-soft">
             {lang === 'th' ? 'ทริปนี้งดจัดแล้ว' : 'This trip has been cancelled'}
           </p>
+          {/* Operator cancellation: the guest chooses a refund or credit. */}
           <p className="mt-1 text-[11px] leading-relaxed text-ink-soft">
             {lang === 'th'
-              ? 'ขออภัยในความไม่สะดวก หากจองไว้แล้วทีมงานจะติดต่อกลับเรื่องการคืนเงิน/ย้ายทริป'
-              : 'Sorry for the inconvenience — if you had already booked, our team will reach out about a refund or transfer.'}
+              ? 'หากจองไว้แล้ว เลือกได้ระหว่างรับเงินคืนเต็มจำนวนที่จ่ายแล้ว หรือเก็บเป็นเครดิต'
+              : 'If you already booked, you can choose a full refund of what you paid, or credit.'}
           </p>
         </div>
         <TripBookButton tour={tour} variant="deep" className="mt-3" />

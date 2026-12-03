@@ -340,15 +340,21 @@ export function CancellationPage() {
   const { lang } = useLang()
   const policy = CANCELLATION_POLICY[lang]
   return (
-    <ContentPage title={policy.title} subtitle={policy.intro}>
-      <ul className="space-y-3">
-        {policy.rules.map((rule) => (
-          <li key={rule.condition} className="rounded-xl border border-line bg-mint-100/50 p-3">
-            <p className="font-semibold text-ink">{rule.condition}</p>
-            <p className="mt-1 text-ink-soft">{rule.outcome}</p>
-          </li>
-        ))}
-      </ul>
+    <ContentPage title={policy.title}>
+      <section className="space-y-2">
+        <h2 className="font-semibold text-ink">{policy.customerTitle}</h2>
+        <ul className="list-disc space-y-2 pl-5">
+          {policy.customer.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </section>
+      <section className="space-y-2">
+        <h2 className="font-semibold text-ink">{policy.operatorTitle}</h2>
+        <p>{policy.operator}</p>
+      </section>
+      <p>{policy.rights}</p>
+      <p>{policy.from}</p>
     </ContentPage>
   )
 }

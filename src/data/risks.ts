@@ -32,60 +32,37 @@ export const BAGGAGE_INFO = {
   },
 }
 
+// New-booking terms. [publish date] stays until Saen names the day these terms go live.
+// Earlier bookings keep the terms they were given. This does not replace the aurora disclaimer.
+export const CANCELLATION_PUBLISH_DATE = '[publish date]'
+
 export const CANCELLATION_POLICY = {
   en: {
-    title: 'Cancellation & Refund Policy',
-    intro:
-      'Trip2Talk operates on PayID (AUD) with deposit-first booking. All amounts are in Australian dollars.',
-    rules: [
-      {
-        condition: 'Cancel 10+ days before departure',
-        outcome: 'Rebook or hold credit for the next available trip',
-      },
-      {
-        condition: 'Cancel 3–9 days before departure',
-        outcome: 'Transfer booking to another traveller only — no cash refund',
-      },
-      {
-        condition: 'Cancel 0–2 days before departure',
-        outcome: 'No refund. Deposit and full payment forfeited.',
-      },
-      {
-        condition: 'Weather / Force Majeure',
-        outcome: 'Full rebook credit issued. No cash refund.',
-      },
-      {
-        condition: 'Minimum group not met',
-        outcome: 'Trip may be rescheduled or credit issued — Trip2Talk will notify you via SMS/email',
-      },
+    title: 'Cancellation and refunds',
+    customerTitle: 'If you cancel (no cash refund)',
+    customer: [
+      '10 or more days’ notice: move the trip or keep it as credit',
+      '3–9 days’ notice: the booking can be transferred to another person',
+      '0–2 days’ notice, or a no-show: no refund, including the deposit',
     ],
+    operatorTitle:
+      'If Trip2Talk cancels (the group is below the minimum, the weather, or another reason the trip cannot run)',
+    operator: 'You choose: a full refund of the amount already paid, or credit',
+    rights: 'These terms do not take away a consumer’s rights under Australian law.',
+    from: `These terms apply to bookings made from ${CANCELLATION_PUBLISH_DATE}. Bookings made earlier keep the terms given at the time of booking.`,
   },
   th: {
-    title: 'นโยบายการยกเลิกและคืนเงิน',
-    intro:
-      'Trip2Talk รับชำระผ่าน PayID (AUD) โดยมัดจำก่อนเดินทาง ราคาทั้งหมดเป็นดอลลาร์ออสเตรเลีย',
-    rules: [
-      {
-        condition: 'ยกเลิกล่วงหน้า 10 วันขึ้นไป',
-        outcome: 'เลื่อนทริปหรือเก็บเครดิตสำหรับทริปถัดไป',
-      },
-      {
-        condition: 'ยกเลิกล่วงหน้า 3–9 วัน',
-        outcome: 'โอนสิทธิ์ให้ผู้อื่นเดินทางแทนเท่านั้น — ไม่คืนเงินสด',
-      },
-      {
-        condition: 'ยกเลิกล่วงหน้า 0–2 วัน',
-        outcome: 'ไม่คืนเงินทุกกรณี รวมมัดจำ',
-      },
-      {
-        condition: 'สภาพอากาศ / เหตุสุดวิสัย',
-        outcome: 'ออกเครดิตเต็มจำนวนสำหรับจองทริปครั้งถัดไป ไม่คืนเป็นเงินสด',
-      },
-      {
-        condition: 'จำนวนผู้ร่วมทริปไม่ถึงขั้นต่ำ',
-        outcome: 'อาจเลื่อนทริปหรือออกเครดิต — Trip2Talk จะแจ้งทาง SMS/อีเมล',
-      },
+    title: 'การยกเลิกและการคืนเงิน',
+    customerTitle: 'ลูกค้ายกเลิก (ไม่มีการคืนเงินสด)',
+    customer: [
+      'แจ้งล่วงหน้า 10 วันขึ้นไป: เลื่อนทริปหรือเก็บเป็นเครดิต',
+      'แจ้งล่วงหน้า 3–9 วัน: โอนสิทธิ์ให้ผู้อื่นได้',
+      'แจ้งล่วงหน้า 0–2 วัน หรือไม่มา: ไม่คืนเงินรวมมัดจำ',
     ],
+    operatorTitle: 'Trip2Talk ยกเลิก (จำนวนคนไม่ถึงขั้นต่ำ สภาพอากาศ หรือเหตุที่ทำให้จัดทริปไม่ได้)',
+    operator: 'ลูกค้าเลือกได้: รับเงินคืนเต็มจำนวนที่จ่ายแล้ว หรือเก็บเป็นเครดิต',
+    rights: 'เงื่อนไขนี้ไม่ตัดสิทธิ์ของผู้บริโภคตามกฎหมายออสเตรเลีย',
+    from: `เงื่อนไขนี้ใช้กับการจองที่ทำตั้งแต่ [วันที่เผยแพร่] เป็นต้นไป การจองที่ทำก่อนหน้านั้นยังใช้เงื่อนไขที่ได้รับตอนจอง`,
   },
 }
 

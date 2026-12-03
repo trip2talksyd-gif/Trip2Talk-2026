@@ -66,8 +66,8 @@ const MENU = [
     ic: '🚫',
     en: 'Cancellation Policy',
     th: 'นโยบายการยกเลิก',
-    subEn: 'Refunds by timing',
-    subTh: 'คืนเงินตามระยะเวลา',
+    subEn: 'No cash refund if you cancel. A choice if we cancel.',
+    subTh: 'ยกเลิกเองไม่คืนเงินสด ถ้าเราจัดไม่ได้ให้เลือก',
   },
 ] as const
 
