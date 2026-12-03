@@ -1,3 +1,4 @@
+// Leaflet reads `window` at import time. Import this only from the browser-only map canvases.
 import L from 'leaflet'
 
 /**
