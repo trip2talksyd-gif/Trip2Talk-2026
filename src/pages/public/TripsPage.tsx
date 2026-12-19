@@ -94,8 +94,10 @@ export default function TripsPage() {
   const searchEmptyBi = tt('trips.search.empty')
 
   const filtered = useMemo(() => {
+    // Uluru trips are on commercial hold until park permit is issued.
+    const visibleTours = tours.filter((tour) => !tour.trip_code.toUpperCase().startsWith('ULU'))
     const byType =
-      filter === 'all' ? tours : tours.filter((tour) => inferTripType(tour) === filter)
+      filter === 'all' ? visibleTours : visibleTours.filter((tour) => inferTripType(tour) === filter)
     const needle = query.trim().toLowerCase()
     if (!needle) return byType
     return byType.filter((tour) =>

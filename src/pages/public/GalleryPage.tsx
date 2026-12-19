@@ -38,7 +38,6 @@ export default function GalleryPage() {
 
   const tabs: { id: GalleryFilter; label: string; th: string }[] = [
     { id: 'all', label: allBi.en, th: allBi.th },
-    { id: 'outback', label: 'Uluru', th: 'อุลูรู' },
     { id: 'tasmania', label: 'Tasmania', th: 'แทสเมเนีย' },
     { id: 'new-zealand', label: 'New Zealand', th: 'นิวซีแลนด์' },
     { id: 'melbourne', label: 'Melbourne', th: 'เมลเบิร์น' },

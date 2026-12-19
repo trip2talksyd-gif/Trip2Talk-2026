@@ -23,8 +23,7 @@ export const HOME_IMG = {
   sunsetTrio: '/home/sunset-trio.webp',
   auroraPaint: '/home/aurora-guest.jpg',
   couple: '/home/couple-portrait.webp',
-  saen: '/home/kata-tjuta-saen.webp',
-  uluruSunset: '/home/uluru-sunset.webp',
+  saen: '/home/tasmania-poster.webp',
   tasmaniaPoster: '/home/tasmania-poster.webp',
   nzCliffs: '/home/nz-cliffs.webp',
 } as const
@@ -159,8 +158,8 @@ export const HOME_SAEN = {
     en: "We don't chase every landmark. We wait for the light, then we shoot.",
     th: 'เราไม่ได้ไล่ถ่ายทุกจุด เรารอแสงที่ใช่ แล้วค่อยกดชัตเตอร์',
   } as Bi,
-  tag: 'KATA TJUTA · NT',
-  alt: { en: 'Saen carrying a tripod at Kata Tjuta', th: 'พี่แสนถือขาตั้งกล้องที่กาตาจูตา' } as Bi,
+  tag: 'TASMANIA · AU',
+  alt: { en: 'Saen on a photo trip in Tasmania', th: 'พี่แสนในทริปถ่ายภาพที่แทสเมเนีย' } as Bi,
   stats: {
     years: { en: 'years shooting', th: 'ปีที่ถ่ายภาพ' } as Bi,
     group: { en: 'people max per trip', th: 'คนสูงสุดต่อทริป' } as Bi,
@@ -179,14 +178,9 @@ export const HOME_GALLERY = {
   /** Shown first so each caption is the place in the photo. */
   featured: [
     {
-      src: '/home/field-of-light.jpg',
-      caption: { en: 'Field of Light', th: 'Field of Light' },
-      alt: { en: 'Field of Light at Uluru under the Milky Way', th: 'Field of Light ที่อุลูรูใต้ทางช้างเผือก' },
-    },
-    {
-      src: '/home/uluru-milky-way.jpg',
-      caption: { en: 'Uluru', th: 'อุลูรู' },
-      alt: { en: 'Uluru under the Milky Way', th: 'อุลูรูใต้ทางช้างเผือก' },
+      src: '/home/cradle-aurora-boatshed.jpg',
+      caption: { en: 'Cradle Mountain', th: 'เครเดิลเมาน์เทน' },
+      alt: { en: 'Aurora over the boatshed at Cradle Mountain', th: 'ออโรร่าเหนือโรงเรือที่เครเดิลเมาน์เทน' },
     },
     {
       src: '/home/aurora-guest.jpg',
@@ -194,9 +188,14 @@ export const HOME_GALLERY = {
       alt: { en: 'A guest light-painting under the aurora', th: 'แขกทริปวาดไฟใต้แสงออโรร่า' },
     },
     {
-      src: '/home/cradle-aurora-boatshed.jpg',
-      caption: { en: 'Cradle Mountain', th: 'เครเดิลเมาน์เทน' },
-      alt: { en: 'Aurora over the boatshed at Cradle Mountain', th: 'ออโรร่าเหนือโรงเรือที่เครเดิลเมาน์เทน' },
+      src: '/home/nz-cliffs.webp',
+      caption: { en: 'New Zealand South Island', th: 'นิวซีแลนด์ เกาะใต้' },
+      alt: { en: 'South Island coast in New Zealand', th: 'ชายฝั่งเกาะใต้นิวซีแลนด์' },
+    },
+    {
+      src: '/home/tasmania-poster.webp',
+      caption: { en: 'Tasmania', th: 'แทสเมเนีย' },
+      alt: { en: 'Tasmania photo trip landscape', th: 'ทริปถ่ายภาพแทสเมเนีย' },
     },
   ] as { src: string; caption: Bi; alt: Bi }[],
 }
@@ -209,7 +208,6 @@ export const HOME_REELS = {
   } as HiHeading,
   allOnYoutube: { en: 'All videos on YouTube', th: 'ดูคลิปทั้งหมดบน YouTube' } as Bi,
   clips: [
-    { src: '/trip-videos/Uluru_web.mp4', poster: '/home/field-of-light.jpg', title: { en: 'Uluru', th: 'อุลูรู' }, sub: { en: 'Field of Light', th: 'Field of Light' }, length: '0:17' },
     { src: '/trip-videos/Tasmania_cover_web.mp4', poster: '/home/cradle-aurora-boatshed.jpg', title: { en: 'Tasmania', th: 'แทสเมเนีย' }, sub: { en: 'Cradle Mountain to Hobart', th: 'เครเดิลเมาน์เทน ถึงโฮบาร์ต' }, length: '0:47' },
     { src: '/trip-videos/NZ02_web.mp4', poster: HOME_IMG.nzCliffs, title: { en: 'New Zealand', th: 'นิวซีแลนด์' }, sub: { en: 'South Island coast', th: 'ชายฝั่งเกาะใต้' }, length: '0:19' },
   ] as { src: string; poster: string; title: Bi; sub: Bi; length: string }[],

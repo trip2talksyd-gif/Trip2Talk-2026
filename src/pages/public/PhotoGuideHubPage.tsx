@@ -6,10 +6,9 @@ import BiText from '../../components/ui/BiText'
 import PageVideoHero from '../../components/layout/PageVideoHero'
 import { getTripVideoUrl } from '../../data/tripVideos'
 
-const GUIDE_HERO_VIDEO = getTripVideoUrl('ULU') ?? '/trip-videos/Uluru_web.mp4'
+const GUIDE_HERO_VIDEO = getTripVideoUrl('TAS') ?? '/trip-videos/Tasmania_cover_web.mp4'
 
-const MOBILE_GUIDE_COVER =
-  'https://bljhnelgmkulxwuhedbi.supabase.co/storage/v1/object/public/content-photos/mobile%20photos/uluru.jpg'
+const MOBILE_GUIDE_COVER = '/home/tasmania-poster.webp'
 
 const HUB_CARDS: {
   to: string
