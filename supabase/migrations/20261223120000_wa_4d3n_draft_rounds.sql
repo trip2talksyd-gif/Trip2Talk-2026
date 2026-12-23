@@ -5,6 +5,8 @@
 --
 -- Owner confirmed deposit: AUD 100 per person.
 -- Price stays AUD 1,550 per person. No 10% pay-in-full discount.
+-- Owner confirmed on 2026-12-23: Round 1 already has 5 guests, Round 2 has 0.
+-- Leave existing archived row WA-4D3N-MAR1_4 untouched.
 -- Do not apply this file to production until the owner asks for the rows to be created.
 --
 -- Cover files currently live in the repo at /trip-photos/wa-4d3n/.
@@ -39,7 +41,7 @@ select * from (values
     1550::numeric,
     100::numeric,
     6,
-    0,
+    5,
     'draft',
     '/trip-photos/wa-4d3n/wa-wave-rock.webp'
   ),
