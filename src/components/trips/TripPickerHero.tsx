@@ -6,6 +6,7 @@ import { useLang } from '../../hooks/useLang'
 import {
   tourDestinationLabel,
   tourDurationLabel,
+  tripPriceLeadLabel,
 } from '../../lib/tourDisplay'
 import { formatAud, isListedPriceHidden, seatsRemaining } from '../../lib/toursApi'
 import { getPreviewPhotoForTrip, photoThumbSrc } from '../../data/galleryPhotos'
@@ -15,6 +16,7 @@ import BiText from '../ui/BiText'
 import DepartureCountdown from './DepartureCountdown'
 import SeatPeople from './SeatPeople'
 import TripCoverImage from './TripCoverImage'
+import AiImageLabel from './AiImageLabel'
 
 type Props = {
   tours: Tour[]
@@ -45,6 +47,10 @@ function tripThumbSrc(tour: Tour): string {
     return photoThumbSrc(preview, { width: 160, quality: 68, format: 'webp' })
   }
   return storageImageSrc(tour.cover_image_url, STORAGE_IMG.thumb)
+}
+
+function tripAiLabel(tour: Tour): string | undefined {
+  return getPreviewPhotoForTrip(tour.trip_code)?.aiLabel
 }
 
 /**
@@ -190,6 +196,7 @@ export default function TripPickerHero({ tours }: Props) {
               className="h-full w-full object-cover"
               loading={i === 0 ? 'eager' : 'lazy'}
             />
+            {on && <AiImageLabel label={tripAiLabel(tour)} className="bottom-24 left-4" />}
           </div>
         )
       })}
@@ -300,7 +307,7 @@ export default function TripPickerHero({ tours }: Props) {
                 ) : (
                   <>
                     <span className="mr-1 text-[10px] font-bold uppercase tracking-wide text-cream/70">
-                      {fromBi.en}
+                      {tripPriceLeadLabel(active.trip_code, 'en', fromBi.en)}
                     </span>
                     {formatAud(active.price_aud)}
                   </>
@@ -308,7 +315,7 @@ export default function TripPickerHero({ tours }: Props) {
               </p>
               {!priceHidden && (
                 <p className="mt-0.5 font-thai text-[10px] font-medium text-cream/65">
-                  {fromBi.th} {formatAud(active.price_aud)}
+                  {tripPriceLeadLabel(active.trip_code, 'th', fromBi.th)} {formatAud(active.price_aud)}
                 </p>
               )}
               {showScarcity && (
@@ -363,7 +370,7 @@ export default function TripPickerHero({ tours }: Props) {
                   on ? 'border-orange' : 'border-line'
                 }`}
               >
-                <span className="h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[12px] bg-teal-soft">
+                <span className="relative h-[72px] w-[72px] shrink-0 overflow-hidden rounded-[12px] bg-teal-soft">
                   {thumb ? (
                     <img
                       src={thumb}
@@ -377,14 +384,15 @@ export default function TripPickerHero({ tours }: Props) {
                       {tour.trip_code.slice(0, 3)}
                     </span>
                   )}
+                  <AiImageLabel label={tripAiLabel(tour)} className="bottom-0.5 left-0.5 px-1 text-[7px]" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <BiText
                     as="span"
                     en={tour.name_en}
                     th={tour.name_th}
-                    className="block truncate text-[14px] font-bold leading-snug text-ink"
-                    thClassName="mt-0.5 block truncate font-thai text-[11px] font-medium text-ink-soft"
+                    className={`block text-[14px] font-bold leading-snug text-ink ${tour.trip_code.startsWith('WA-4D3N') ? '' : 'truncate'}`}
+                    thClassName={`mt-0.5 block font-thai text-[11px] font-medium text-ink-soft ${tour.trip_code.startsWith('WA-4D3N') ? '' : 'truncate'}`}
                   />
                   <BiText
                     as="span"
@@ -393,6 +401,11 @@ export default function TripPickerHero({ tours }: Props) {
                     className="mt-0.5 block truncate text-[11px] text-ink-soft"
                     thClassName="truncate font-thai text-[10px] text-ink-soft/80"
                   />
+                  {tripAiLabel(tour) && (
+                    <span className="mt-0.5 block font-thai text-[10px] font-medium leading-snug text-ink-soft">
+                      {tripAiLabel(tour)}
+                    </span>
+                  )}
                   <span className="mt-1 flex items-center justify-between gap-2">
                     <DepartureCountdown date={tour.departure_date} lang={lang} compact />
                     <SeatPeople maxSeats={tour.max_seats} bookedSeats={tour.booked_seats} className="h-4 w-4" />

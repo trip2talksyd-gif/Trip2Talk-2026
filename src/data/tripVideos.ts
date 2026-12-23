@@ -8,6 +8,7 @@
 
 const TRIP_VIDEO_FILE: Record<string, string> = {
   ULU: '/trip-videos/Uluru_web.mp4',
+  WA: '/trip-videos/WA_web.mp4',
 }
 
 export function getTripVideoUrl(tripCode: string): string | null {

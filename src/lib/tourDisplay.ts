@@ -14,6 +14,7 @@ const DESTINATION_BY_PREFIX: Record<string, string> = {
   MEL: 'Melbourne',
   BNE: 'Brisbane',
   PER: 'Perth',
+  WA: 'Western Australia',
   BER: 'NSW Coast',
   CAN: 'NSW Inland',
   KIA: 'NSW Coast',
@@ -38,6 +39,7 @@ const DESTINATION_TH: Record<string, string> = {
   Melbourne: 'เมลเบิร์น',
   Brisbane: 'บริสเบน',
   Perth: 'เพิร์ธ',
+  'Western Australia': 'เวสเทิร์นออสเตรเลีย',
   'NSW Coast': 'ชายฝั่ง NSW',
   'NSW Inland': 'NSW ในแผ่นดิน',
   Australia: 'ออสเตรเลีย',
@@ -59,6 +61,7 @@ const DESTINATION_ORDER = [
   'Australia',
   'Brisbane',
   'Perth',
+  'Western Australia',
 ] as const
 
 /** Derive a display destination from trip_code prefix (e.g. TAS-LH-3D2N → Tasmania). */
@@ -85,6 +88,18 @@ export function tourListGroup(tour: Tour): string {
   if (code === 'CAN-2D1N') return OVERNIGHT_GROUP
 
   return dest
+}
+
+/** WA pilot fare uses the owner label. Other trips keep the shared From / เริ่มต้น prefix. */
+export function tripPriceLeadLabel(
+  tripCode: string,
+  lang: 'en' | 'th',
+  fallback: string,
+): string {
+  if (tripCode.trim().toUpperCase().startsWith('WA-4D3N')) {
+    return lang === 'th' ? 'ราคานำร่อง' : 'Pilot price'
+  }
+  return fallback
 }
 
 export function tourDestinationLabel(destinationOrCode: string, lang: 'en' | 'th'): string {

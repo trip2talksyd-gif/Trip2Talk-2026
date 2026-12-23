@@ -63,6 +63,7 @@ const GALLERY_BADGE: Record<GalleryPhoto['category'], string> = {
   outback: 'Outback',
   melbourne: 'MEL',
   bermagui: 'Coast',
+  'western-australia': 'WA',
 }
 
 /** Trust-building portfolio — never filtered by Discover chips. */

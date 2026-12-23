@@ -136,6 +136,29 @@ export const PACKING_GUIDES: Record<string, PackingGuide> = {
   'SYD-MW-WIN': { climate: 'cold', groups: coldWeather },
   'SYD-1DAY': { climate: 'general', groups: general },
   'SYD-INFLU-3H': { climate: 'general', groups: general },
+  'WA-4D3N': {
+    climate: 'general',
+    groups: [
+      {
+        key: 'prep',
+        title: { en: 'What to prepare', th: 'เตรียมตัว' },
+        items: {
+          en: [
+            'Earth tones, white, cream, blue',
+            'Hat, sunglasses, sunscreen',
+            'A jacket for the night',
+            'Tripod',
+          ],
+          th: [
+            'ชุดเอิร์ธโทน ขาว ครีม ฟ้า',
+            'หมวก แว่นกันแดด ครีมกันแดด',
+            'เสื้อคลุมสำหรับกลางคืน',
+            'ขาตั้งกล้อง',
+          ],
+        },
+      },
+    ],
+  },
 }
 
 export function getPackingGuide(tripCode: string): PackingGuide {

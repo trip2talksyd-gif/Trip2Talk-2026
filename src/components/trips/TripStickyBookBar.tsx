@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import type { Tour } from '../../types/tour'
 import { useLang } from '../../hooks/useLang'
 import { formatDate, isListedPriceHidden, isTourBookable } from '../../lib/toursApi'
+import { tripPriceLeadLabel } from '../../lib/tourDisplay'
 import { squarePayQuerySuffix } from '../../lib/preferredPayment'
 import SplitFlapPrice from '../ui/SplitFlapPrice'
 
@@ -35,7 +36,9 @@ export default function TripStickyBookBar({ tour, displayPriceAud }: Props) {
               <span className="text-[13px] font-extrabold leading-none">{priceTba.en}</span>
             ) : (
               <>
-                <span className="text-[9px] font-medium text-cream/70">{from.en}</span>
+                <span className="text-[9px] font-medium text-cream/70">
+                  {tripPriceLeadLabel(tour.trip_code, 'en', from.en)}
+                </span>
                 <SplitFlapPrice
                   amountAud={displayPriceAud ?? tour.price_aud}
                   board

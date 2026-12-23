@@ -740,6 +740,99 @@ export const TRIP_ITINERARIES: Record<string, TripItinerary> = {
       },
     ],
   },
+  'WA-4D3N': {
+    detailed: true,
+    headerNote: {
+      en: 'Lake colour changes with rain and season, and seeing the Milky Way depends on the weather, so neither can be guaranteed.',
+      th: 'สีน้ำในทะเลสาบเปลี่ยนตามฝนและฤดู และการเห็นทางช้างเผือกขึ้นอยู่กับสภาพอากาศ จึงไม่สามารถรับประกันได้',
+    },
+    days: [
+      {
+        day: 1,
+        title: {
+          en: 'Day 1 — Sydney > Perth > Quairading > Kondinin',
+          th: 'วันที่ 1 - Sydney > Perth > Quairading > Kondinin',
+        },
+        subtitle: {
+          en: 'Land in Perth, drive into the Wheatbelt, stay in Kondinin',
+          th: 'ลงเครื่องที่เพิร์ธ แล้วขับเข้าเขต Wheatbelt นอน Kondinin',
+        },
+        events: [
+          {
+            time: 'Day plan',
+            category: 'flight',
+            description: {
+              en: 'Land in Perth, then drive into the Wheatbelt. Stop for portraits at Quairading Pink Lake. Overnight in Kondinin.',
+              th: 'ลงเครื่องที่เพิร์ธ แล้วขับเข้าเขต Wheatbelt แวะถ่ายพอร์ตเทรตที่ Quairading Pink Lake คืนนี้นอน Kondinin',
+            },
+          },
+        ],
+      },
+      {
+        day: 2,
+        title: {
+          en: 'Day 2 — Statues Lake > Wave Rock > Milky Way',
+          th: 'วันที่ 2 - Statues Lake > Wave Rock > ทางช้างเผือก',
+        },
+        subtitle: {
+          en: 'Morning statues, evening Wave Rock, night sky. Stay in Hyden',
+          th: 'หุ่นเหล็กตอนเช้า Wave Rock ตอนเย็น ทางช้างเผือกตอนกลางคืน นอน Hyden',
+        },
+        events: [
+          {
+            time: 'Day plan',
+            category: 'activity',
+            description: {
+              en: 'Morning light with the farmers’ iron figures in town at Statues Lake, then Wave Rock in evening light. At night, hunt the Milky Way. The core rises around 11 pm to midnight. Overnight in Hyden.',
+              th: 'แสงเช้ากับหุ่นเหล็กฝีมือเกษตรกรในเมืองที่ Statues Lake แล้วไปถ่าย Wave Rock ตอนแสงเย็น กลางคืนล่าทางช้างเผือก ใจกลางขึ้นราว 5 ทุ่มถึงเที่ยงคืน นอน Hyden',
+            },
+          },
+        ],
+      },
+      {
+        day: 3,
+        title: {
+          en: 'Day 3 — Hyden > Perth > Blue Boathouse',
+          th: 'วันที่ 3 - Hyden > Perth > Blue Boathouse',
+        },
+        subtitle: {
+          en: 'Morning Wave Rock, back to Perth, twilight at the Blue Boathouse',
+          th: 'Wave Rock ตอนเช้า กลับเพิร์ธ ปิดวันที่ Blue Boathouse',
+        },
+        events: [
+          {
+            time: 'Day plan',
+            category: 'stay',
+            description: {
+              en: 'Photograph Wave Rock in the morning, return to Perth, and close the day with twilight at the Blue Boathouse. Overnight in Perth.',
+              th: 'เก็บภาพ Wave Rock ตอนเช้า กลับเข้าเพิร์ธ ปิดวันด้วยแสงทไวไลท์ที่ Blue Boathouse นอน Perth',
+            },
+          },
+        ],
+      },
+      {
+        day: 4,
+        title: {
+          en: 'Day 4 — Perth > Sydney',
+          th: 'วันที่ 4 - Perth > Sydney',
+        },
+        subtitle: {
+          en: 'Cafe walk or Kings Park, then an afternoon flight back to Sydney',
+          th: 'เดินเล่นคาเฟ่ หรือ Kings Park แล้วบินกลับซิดนีย์ช่วงบ่าย',
+        },
+        events: [
+          {
+            time: 'Day plan',
+            category: 'flight',
+            description: {
+              en: 'Walk the cafes, or Kings Park, then fly back to Sydney in the afternoon. Trip ends at Perth Airport (PER).',
+              th: 'เดินเล่นคาเฟ่ หรือ Kings Park แล้วบินกลับซิดนีย์ช่วงบ่าย',
+            },
+          },
+        ],
+      },
+    ],
+  },
   'CAN-2D1N': {
     detailed: true,
     days: [

@@ -66,6 +66,17 @@ const MAPS: Record<string, TripMapConfig> = {
     },
     fallbackSeed: 'mel-route-map',
   },
+  WA: {
+    center: '-32.2,117.4',
+    zoom: 6,
+    markers: '-31.9403,115.9669,lightblue1|-32.4447,118.8978,orange1',
+    path: 'color:0xe2734add|weight:4|-31.9403,115.9669|-32.1930,117.6800|-32.4447,118.8978|-31.9510,115.8610',
+    caption: {
+      en: 'Perth Airport → Wheatbelt → Wave Rock → Perth',
+      th: 'สนามบินเพิร์ธ → Wheatbelt → Wave Rock → เพิร์ธ',
+    },
+    fallbackSeed: 'wa-route-map',
+  },
 }
 
 export function getTripMap(tripCode: string): TripMapConfig {
@@ -97,6 +108,7 @@ const WEATHER_HUB: Record<string, { en: string; th: string }> = {
   KIA: { en: 'Kiama', th: 'เคียมา' },
   PSP: { en: 'Palm Beach', th: 'ปาล์มบีช' },
   LAV: { en: 'La Perouse', th: 'ลาเปอรูส' },
+  WA: { en: 'Perth', th: 'เพิร์ธ' },
 }
 
 export function getTripWeatherHub(tripCode: string, lang: 'en' | 'th' = 'en'): string {

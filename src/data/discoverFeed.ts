@@ -43,6 +43,7 @@ const CATEGORY_CHIP: Record<GalleryCategory, Exclude<DiscoverChip, 'all'>> = {
   melbourne: 'portrait',
   bermagui: 'portrait',
   nsw: 'nature',
+  'western-australia': 'nature',
 }
 
 type CameraRow = (typeof CAMERA_SETTINGS)[number]
@@ -81,6 +82,7 @@ const CATEGORY_SCENE_POOL: Record<GalleryCategory, SceneKey[]> = {
   bermagui: ['Evening golden hour', 'Morning golden hour', 'Blue hour'],
   'new-zealand': ['Evening golden hour', 'Morning golden hour', 'Blue hour', 'Aurora Australis'],
   nsw: ['Morning golden hour', 'Evening golden hour', 'Blue hour'],
+  'western-australia': ['Morning golden hour', 'Evening golden hour', 'Night sky / stars'],
 }
 
 function hashId(id: string): number {

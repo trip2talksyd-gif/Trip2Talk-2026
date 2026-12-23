@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { getHeroPhotoForTrip, photoImageAttrs, photoThumbSrc, type GalleryPhoto } from '../../data/galleryPhotos'
 import { STORAGE_IMG, STORAGE_SIZES } from '../../lib/storageImage'
 import TripCoverFallback from './TripCoverFallback'
+import AiImageLabel from './AiImageLabel'
 
 type HeroSize = 'hero' | 'card'
 
@@ -36,16 +37,19 @@ export default function TripPhotoHero({
 
   if (photo && attrs?.src && !failed) {
     return (
-      <img
-        src={attrs.src}
-        srcSet={attrs.srcSet}
-        sizes={attrs.sizes}
-        alt={alt}
-        loading="lazy"
-        decoding="async"
-        className={`object-cover ${className}`}
-        onError={() => setFailed(true)}
-      />
+      <span className={`relative block overflow-hidden ${className}`}>
+        <img
+          src={attrs.src}
+          srcSet={attrs.srcSet}
+          sizes={attrs.sizes}
+          alt={alt}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover"
+          onError={() => setFailed(true)}
+        />
+        <AiImageLabel label={photo.aiLabel} />
+      </span>
     )
   }
 

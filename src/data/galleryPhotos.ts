@@ -9,6 +9,7 @@ export type GalleryCategory =
   | 'outback'
   | 'melbourne'
   | 'bermagui'
+  | 'western-australia'
 
 export interface GalleryPhoto {
   id: string
@@ -22,6 +23,8 @@ export interface GalleryPhoto {
   caption_th: string
   caption_en: string
   location: string
+  /** Visible credit when the photo is an AI illustration. */
+  aiLabel?: string
 }
 
 /** Gallery photos — compressed JPEG base64 (max 1600px, q78) */
@@ -601,6 +604,33 @@ export const GALLERY_PHOTOS: GalleryPhoto[] = [
     caption_th: 'พระอาทิตย์ตกชายฝั่ง NSW',
     location: 'Sea Cliff Bridge, NSW',
   },
+  {
+    id: 'wa-001',
+    url: '/trip-photos/wa-4d3n/wa-wave-rock.webp',
+    category: 'western-australia',
+    caption_en: 'Wave Rock',
+    caption_th: 'Wave Rock',
+    location: 'Wave Rock, Western Australia',
+    aiLabel: 'ภาพประกอบ AI',
+  },
+  {
+    id: 'wa-002',
+    url: '/trip-photos/wa-4d3n/wa-salt-lakes.webp',
+    category: 'western-australia',
+    caption_en: 'Coloured salt lakes',
+    caption_th: 'ทะเลสาบเกลือสี',
+    location: 'Western Australia',
+    aiLabel: 'ภาพประกอบ AI ไม่ใช่สถานที่จริง',
+  },
+  {
+    id: 'wa-003',
+    url: '/trip-photos/wa-4d3n/wa-blue-boathouse.webp',
+    category: 'western-australia',
+    caption_en: 'Blue Boathouse',
+    caption_th: 'Blue Boathouse',
+    location: 'Perth, Western Australia',
+    aiLabel: 'ภาพประกอบ AI',
+  },
 ]
 
 /** Map trip codes to gallery category for hero/thumbnail lookup */
@@ -620,6 +650,7 @@ export const TRIP_GALLERY_CATEGORY: Record<string, GalleryCategory> = {
   'SYD-MW-WIN': 'sydney',
   'SYD-1DAY': 'sydney',
   'MEL-4D3N': 'melbourne',
+  'WA-4D3N': 'western-australia',
 }
 
 export type GalleryFilter = 'all' | GalleryCategory
@@ -648,10 +679,12 @@ const PREFIX_CATEGORY_FALLBACK: Array<[string, GalleryCategory]> = [
   ['PSP-', 'nsw'],
   ['TUL-', 'nsw'],
   ['LAV-', 'nsw'],
+  ['WA-', 'western-australia'],
 ]
 
 /** Trip-specific strip (order preserved). Dated codes resolve to the family key. */
 const TRIP_GALLERY_PHOTO_IDS: Record<string, readonly string[]> = {
+  'WA-4D3N': ['wa-001', 'wa-002', 'wa-003'],
   'TUL-1DAY': [
     'tul-001',
     'tul-002',

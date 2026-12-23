@@ -32,6 +32,7 @@ import {
   tourDestination,
   tourDestinationLabel,
   tourDurationLabel,
+  tripPriceLeadLabel,
 } from '../../lib/tourDisplay'
 import { getTripDetails } from '../../data/tripDetails'
 import { getItinerary } from '../../data/itineraries'
@@ -47,6 +48,7 @@ import {
 } from '../../data/galleryPhotos'
 import { storageImageSrc, STORAGE_IMG } from '../../lib/storageImage'
 import { getTripCoverVideoUrl } from '../../data/tripVideos'
+import AiImageLabel from '../../components/trips/AiImageLabel'
 import { getTestimonialsForTrip } from '../../data/testimonials'
 import { FACEBOOK_PAGE_URL } from '../../data/contactChannels'
 import type { Tour } from '../../types/tour'
@@ -387,7 +389,9 @@ export default function TripDetailPage() {
               <span className="text-[15px] font-extrabold text-ink">{priceTba.en}</span>
             ) : (
               <>
-                <span className="text-[10px] font-semibold text-ink-soft">{fromBi.en}</span>
+                <span className="text-[10px] font-semibold text-ink-soft">
+                  {tripPriceLeadLabel(tour.trip_code, 'en', fromBi.en)}
+                </span>
                 <SplitFlapPrice
                   amountAud={displayPriceAud}
                   board
@@ -423,7 +427,7 @@ export default function TripDetailPage() {
                 onFocus={() => setPreviewPhoto(photo)}
                 onBlur={() => setPreviewPhoto(null)}
                 onClick={() => setPreviewPhoto(photo)}
-                className={`h-20 w-[7.5rem] shrink-0 overflow-hidden rounded-[14px] ring-1 transition-all sm:h-[170px] sm:w-[230px] ${
+                className={`relative h-20 w-[7.5rem] shrink-0 overflow-hidden rounded-[14px] ring-1 transition-all sm:h-[170px] sm:w-[230px] ${
                   previewPhoto?.id === photo.id
                     ? 'ring-2 ring-teal-600'
                     : 'ring-line hover:ring-teal-600/60'
@@ -436,6 +440,7 @@ export default function TripDetailPage() {
                   loading="lazy"
                   decoding="async"
                 />
+                <AiImageLabel label={photo.aiLabel} />
               </button>
             ))}
           </div>

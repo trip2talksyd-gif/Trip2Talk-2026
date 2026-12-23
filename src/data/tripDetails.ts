@@ -488,6 +488,56 @@ export const TRIP_DETAILS: Record<string, TripDetailContent> = {
       th: ['อาหารและเครื่องดื่ม', 'ค่าเข้างาน Tulip Time Festival (ผู้ใหญ่ประมาณ $18.50 จ่ายหน้างาน)'],
     },
   },
+  'WA-4D3N': {
+    tagline: {
+      en: 'This wave has waited 2.7 billion years for us. Four days on the small roads of Western Australia: pink lakes, a stone wave, and a dark sky over the fields.',
+      th: 'คลื่นลูกนี้ รอเรามา 2,700 ล้านปี 4 วันบนถนนสายเล็กๆ ของ Western Australia ทะเลสาบสีชมพู คลื่นหิน และฟ้ามืดๆ กลางทุ่ง',
+    },
+    highlights: {
+      en: [
+        'Quairading Pink Lake portraits',
+        'Wave Rock at evening and morning light',
+        'Milky Way hunt, core around 11 pm to midnight',
+        'Blue Boathouse twilight in Perth',
+      ],
+      th: [
+        'พอร์ตเทรตที่ Quairading Pink Lake',
+        'Wave Rock ตอนแสงเย็นและแสงเช้า',
+        'ล่าทางช้างเผือก ใจกลางขึ้นราว 5 ทุ่มถึงเที่ยงคืน',
+        'แสงทไวไลท์ที่ Blue Boathouse เพิร์ธ',
+      ],
+    },
+    includes: {
+      en: [
+        'Vehicle for the whole trip, driver, and fuel',
+        '3 nights accommodation: Kondinin, Hyden, Perth',
+        'Saen photographs you solo and as a group, with editing',
+        'Wave Rock entry and the planned stops',
+      ],
+      th: [
+        'รถตลอดทริป คนขับ และค่าน้ำมัน',
+        'ที่พัก 3 คืน: Kondinin, Hyden, Perth',
+        'พี่แสนถ่ายภาพเดี่ยวและกลุ่มให้ พร้อมแต่งภาพ',
+        'ค่าเข้า Wave Rock และจุดเที่ยวตามแผน',
+      ],
+    },
+    excludes: {
+      en: [
+        'Return flights Sydney–Perth',
+        'Food and drinks (shared at cost)',
+        'Personal expenses and travel insurance',
+      ],
+      th: [
+        'ตั๋วเครื่องบินไป-กลับ ซิดนีย์-เพิร์ธ',
+        'อาหารและเครื่องดื่ม (หารกันตามจริง)',
+        'ค่าใช้จ่ายส่วนตัว และประกันการเดินทาง',
+      ],
+    },
+    accommodationNote: {
+      en: 'Small group of 5–6 people. Start and end at Perth Airport (PER). Lake colour changes with rain and season, and the Milky Way depends on the weather, so neither can be guaranteed.',
+      th: 'กลุ่มเล็ก 5-6 คน เริ่มและจบทริปที่สนามบินเพิร์ธ (PER) สีน้ำในทะเลสาบเปลี่ยนตามฝนและฤดู และการเห็นทางช้างเผือกขึ้นอยู่กับสภาพอากาศ จึงไม่สามารถรับประกันได้',
+    },
+  },
 }
 
 export function getTripDetails(tripCode: string): TripDetailContent | undefined {

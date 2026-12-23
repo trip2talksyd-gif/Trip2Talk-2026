@@ -85,6 +85,15 @@ const ALBUM_META: Record<
     taglineEn: 'Quiet coast mornings and soft ocean light',
     taglineTh: 'เช้าชายฝั่งเงียบ ๆ และแสงทะเลนุ่ม',
   },
+  'western-australia': {
+    nameEn: 'Western Australia',
+    nameTh: 'เวสเทิร์นออสเตรเลีย',
+    placeEn: 'Western Australia',
+    placeTh: 'เวสเทิร์นออสเตรเลีย',
+    taglineEn: 'Wave Rock, salt lakes, and Perth twilight',
+    taglineTh: 'Wave Rock ทะเลสาบสี และแสงทไวไลท์ที่เพิร์ธ',
+    preferId: 'wa-001',
+  },
 }
 
 /** Preferred carousel order — destinations with strongest photo stories first. */
