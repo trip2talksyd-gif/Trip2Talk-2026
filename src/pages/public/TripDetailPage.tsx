@@ -47,7 +47,7 @@ import {
   type GalleryPhoto,
 } from '../../data/galleryPhotos'
 import { storageImageSrc, STORAGE_IMG } from '../../lib/storageImage'
-import { getTripCoverVideoUrl } from '../../data/tripVideos'
+import { getTripCoverVideoAiLabel, getTripCoverVideoUrl } from '../../data/tripVideos'
 import AiImageLabel from '../../components/trips/AiImageLabel'
 import { getTestimonialsForTrip } from '../../data/testimonials'
 import { FACEBOOK_PAGE_URL } from '../../data/contactChannels'
@@ -299,6 +299,12 @@ export default function TripDetailPage() {
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-teal-900/85 via-teal-900/20 to-transparent" />
+          {coverVideoUrl && !previewPhoto && (
+            <AiImageLabel
+              label={getTripCoverVideoAiLabel(tour.trip_code)}
+              className="!left-auto right-1.5"
+            />
+          )}
 
           <div className="absolute inset-x-3.5 top-3 flex items-center justify-between md:hidden">
             <Link
