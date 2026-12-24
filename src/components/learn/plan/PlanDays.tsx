@@ -31,7 +31,7 @@ export default function PlanDays({
         <button
           type="button"
           onClick={() => onDays(days - 1)}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl bg-[#edf1eb] text-lg font-bold text-[#31594d]"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl bg-[#F2F0ED] text-lg font-bold text-[#181614]"
           aria-label={lang === 'th' ? 'ลดจำนวนวัน' : 'Fewer days'}
         >
           −
@@ -45,17 +45,17 @@ export default function PlanDays({
             if (!digits) return
             onDays(Number(digits))
           }}
-          className="min-h-11 w-20 rounded-2xl border border-[#e1ded5] bg-white px-3 text-center text-base"
+          className="min-h-11 w-20 rounded-2xl border border-[#E4E1DC] bg-white px-3 text-center text-base"
         />
         <button
           type="button"
           onClick={() => onDays(days + 1)}
-          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl bg-[#edf1eb] text-lg font-bold text-[#31594d]"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-2xl bg-[#F2F0ED] text-lg font-bold text-[#181614]"
           aria-label={lang === 'th' ? 'เพิ่มจำนวนวัน' : 'More days'}
         >
           +
         </button>
-        <span className="text-sm text-[#656e66]">{lang === 'th' ? '1 ถึง 30 วัน' : '1 to 30 days'}</span>
+        <span className="text-sm text-[#57524B]">{lang === 'th' ? '1 ถึง 30 วัน' : '1 to 30 days'}</span>
       </div>
 
       <div className="mt-4 space-y-4">
@@ -63,20 +63,20 @@ export default function PlanDays({
           const day = activities[index] ?? []
           const dayNumber = index + 1
           return (
-            <fieldset key={dayNumber} className="rounded-3xl bg-white p-3">
+            <fieldset key={dayNumber} className="rounded-3xl bg-[#F7F6F4] p-3">
               <legend className="px-1 text-sm font-bold">
                 {lang === 'th' ? `วันที่ ${dayNumber}` : `Day ${dayNumber}`}
               </legend>
               {day.length === 0 ? (
-                <p className="px-1 text-sm leading-6 text-[#656e66]">
+                <p className="px-1 text-sm leading-6 text-[#57524B]">
                   {lang === 'th'
-                    ? 'ยังไม่มีกิจกรรม ช่องว่างด้านล่างเป็นของคุณ ไม่ใช่ตารางที่จัดไว้ให้'
-                    : 'No activities yet. The empty fields are yours, not a schedule made for you.'}
+                    ? 'ยังไม่มีกิจกรรม'
+                    : 'No activities yet.'}
                 </p>
               ) : null}
               <ul className="mt-2 space-y-3">
                 {day.map((item, itemIndex) => (
-                  <li key={item.id} className="grid gap-2 rounded-2xl bg-[#faf9f5] p-3">
+                  <li key={item.id} className="grid gap-2 rounded-2xl bg-white p-3">
                     <label className="text-sm font-bold" htmlFor={`time-${item.id}`}>
                       {lang === 'th' ? 'เวลา' : 'Time'}
                     </label>
@@ -88,7 +88,7 @@ export default function PlanDays({
                         const time = event.target.value.slice(0, 16)
                         updateDay(index, day.map((row) => (row.id === item.id ? { ...row, time } : row)))
                       }}
-                      className="min-h-11 rounded-2xl border border-[#e1ded5] bg-white px-3 text-base"
+                      className="min-h-11 rounded-2xl border border-[#E4E1DC] bg-white px-3 text-base"
                     />
                     <label className="text-sm font-bold" htmlFor={`title-${item.id}`}>
                       {lang === 'th' ? 'กิจกรรมหรือสถานที่' : 'Activity or place'}
@@ -101,7 +101,7 @@ export default function PlanDays({
                         const title = event.target.value.slice(0, 160)
                         updateDay(index, day.map((row) => (row.id === item.id ? { ...row, title } : row)))
                       }}
-                      className="min-h-11 rounded-2xl border border-[#e1ded5] bg-white px-3 text-base"
+                      className="min-h-11 rounded-2xl border border-[#E4E1DC] bg-white px-3 text-base"
                     />
                     <label className="text-sm font-bold" htmlFor={`note-${item.id}`}>
                       {lang === 'th' ? 'บันทึกสั้น ๆ' : 'Short note'}
@@ -114,12 +114,12 @@ export default function PlanDays({
                         const note = event.target.value.slice(0, 500)
                         updateDay(index, day.map((row) => (row.id === item.id ? { ...row, note } : row)))
                       }}
-                      className="min-h-11 rounded-2xl border border-[#e1ded5] bg-white px-3 text-base"
+                      className="min-h-11 rounded-2xl border border-[#E4E1DC] bg-white px-3 text-base"
                     />
                     <button
                       type="button"
                       onClick={() => updateDay(index, day.filter((row) => row.id !== item.id))}
-                      className="inline-flex min-h-11 items-center justify-center rounded-2xl bg-[#edf1eb] px-3 text-sm font-bold text-[#31594d]"
+                      className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#F2F0ED] px-3 text-sm font-bold text-[#181614]"
                     >
                       {lang === 'th'
                         ? `ลบกิจกรรม วันที่ ${dayNumber} รายการ ${itemIndex + 1}`
@@ -134,7 +134,7 @@ export default function PlanDays({
                 onClick={() =>
                   updateDay(index, [...day, { id: planId(), time: '', title: '', note: '' }])
                 }
-                className="mt-3 inline-flex min-h-11 items-center rounded-2xl bg-[#f4b836] px-4 font-bold text-[#1c2a26] disabled:opacity-50"
+                className="mt-3 inline-flex min-h-11 items-center rounded-full bg-[#F7C52E] px-4 font-bold text-[#181614] disabled:opacity-50"
               >
                 {lang === 'th' ? `เพิ่มกิจกรรมของวันที่ ${dayNumber}` : `Add an activity on day ${dayNumber}`}
               </button>

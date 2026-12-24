@@ -23,7 +23,7 @@ export function SpotCover({
   const title = placeName(spot.title_en, spot.title_th)
   const place = placeName(spot.location_en, spot.location_th)
   return (
-    <figure className="overflow-hidden rounded-2xl bg-[#e7e4dc]">
+    <figure className="overflow-hidden rounded-2xl bg-[#E4E1DC]">
       <img
         src={src}
         alt={`${title}, ${place}`}
@@ -32,9 +32,9 @@ export function SpotCover({
         decoding="async"
       />
       {caption ? (
-        <figcaption className="px-3 py-2 text-sm leading-6 text-[#3d4a43]">
+        <figcaption className="px-3 py-2 text-sm leading-6 text-[#181614]">
           {title}
-          <span className="mt-0.5 block text-xs text-[#656e66]">{place}</span>
+          <span className="mt-0.5 block text-xs text-[#57524B]">{place}</span>
         </figcaption>
       ) : null}
     </figure>
