@@ -24,6 +24,23 @@ function tripDates(tour: Tour, lang: LearnLang): string {
     .replace(/ค\.ศ\.\s*/g, '')
 }
 
+/** ถ้ารูปปกโหลดไม่ได้ ลองรูปถัดไปของทริปเดียวกัน จนหมดแล้วเหลือพื้นสีเข้ม */
+function TripCover({ sources }: { sources: string[] }) {
+  const [at, setAt] = useState(0)
+  if (!sources[at]) return null
+  return (
+    <img
+      key={sources[at]}
+      src={sources[at]}
+      alt=""
+      onError={() => setAt((n) => n + 1)}
+      className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
+      loading="lazy"
+      decoding="async"
+    />
+  )
+}
+
 export default function LearnTrips({ lang }: { lang: LearnLang }) {
   const [tours, setTours] = useState<Tour[]>([])
 
@@ -54,8 +71,11 @@ export default function LearnTrips({ lang }: { lang: LearnLang }) {
         <ul className="mt-5 grid gap-4 md:grid-cols-3">
           {tours.map((tour) => {
             const photo = getHeroPhotoForTrip(tour.trip_code)
-            const src = tour.cover_image_url || (photo ? photoThumbSrc(photo, { width: 720 }) : '')
-            const aiLabel = photo?.aiLabel ?? getPreviewPhotoForTrip(tour.trip_code)?.aiLabel
+            const preview = getPreviewPhotoForTrip(tour.trip_code)
+            const covers = [tour.cover_image_url, photo && photoThumbSrc(photo), preview && photoThumbSrc(preview)].filter(
+              (src, index, all): src is string => Boolean(src) && all.indexOf(src) === index,
+            )
+            const aiLabel = photo?.aiLabel ?? preview?.aiLabel
             const days = Math.round((utc(tour.departure_date ?? '') - today) / DAY)
             return (
               <li key={tour.id}>
@@ -63,15 +83,7 @@ export default function LearnTrips({ lang }: { lang: LearnLang }) {
                   to={`/trips/${tour.trip_code}`}
                   className="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-[32px] bg-[#181614] p-5 text-white"
                 >
-                  {src ? (
-                    <img
-                      src={src}
-                      alt=""
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  ) : null}
+                  <TripCover sources={covers} />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#120e0a]/90 via-[#120e0a]/30 via-45% to-transparent" />
                   <span className="absolute right-4 top-4 rounded-full bg-[#181614]/60 px-4 py-1.5 font-medium backdrop-blur">
                     {lang === 'th' ? `อีก ${days} วัน` : `In ${days} days`}

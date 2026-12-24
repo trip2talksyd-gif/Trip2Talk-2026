@@ -83,7 +83,7 @@ export default function LearnLayout() {
             <span className="hidden truncate text-lg font-medium min-[400px]:inline">Trip2Talk</span>
           </NavLink>
           <div className="flex items-center gap-2">
-            <nav className="hidden items-center gap-4 md:flex" aria-label={lang === 'th' ? 'เมนูคู่มือ' : 'Guide menu'}>
+            <nav className="hidden items-center gap-4 lg:flex" aria-label={lang === 'th' ? 'เมนูคู่มือ' : 'Guide menu'}>
               {NAV.map((item) => (
                 <NavLink
                   key={item.to}
@@ -101,7 +101,7 @@ export default function LearnLayout() {
             <button
               type="button"
               onClick={() => void shareWithFamily()}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/15 px-4 text-sm font-medium text-white"
+              className="inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap rounded-full bg-white/15 px-4 text-sm font-medium text-white"
               aria-label={lang === 'th' ? 'ส่งหน้านี้ให้ที่บ้าน' : 'Send this page home'}
             >
               <Share2 className="h-4 w-4" aria-hidden />
@@ -129,17 +129,17 @@ export default function LearnLayout() {
         </div>
       </header>
 
-      <main className="app-scroll" data-app-scroll>
+      <main className="app-scroll relative" data-app-scroll>
         <div className={isHome ? '' : 'mx-auto w-full max-w-5xl px-5 pt-8'}>
           <Outlet context={{ lang } satisfies LearnOutletContext} />
         </div>
-        <div className="mx-auto w-full max-w-5xl px-4 pb-28 pt-6 md:pb-8">
+        <div className="mx-auto w-full max-w-5xl px-4 pb-28 pt-6 lg:pb-8">
           <LearnFooter lang={lang} />
         </div>
       </main>
 
       <nav
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-40 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2 md:hidden"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-40 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2 lg:hidden"
         aria-label={lang === 'th' ? 'เมนูล่าง' : 'Bottom menu'}
       >
         <ul className="pointer-events-auto mx-auto flex max-w-lg items-center rounded-full bg-[#181614]/90 p-1.5 shadow-[0_12px_30px_-10px_rgba(0,0,0,.6)] backdrop-blur-xl">

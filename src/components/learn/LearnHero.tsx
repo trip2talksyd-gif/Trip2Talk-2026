@@ -99,7 +99,7 @@ export default function LearnHero({ lang }: { lang: LearnLang }) {
         ) : null,
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-[#120e0a]/90 via-[#120e0a]/45 via-35% to-transparent to-75%" />
-      <div className="learn-rise relative z-10 mx-auto w-full max-w-5xl px-6 pb-28 pt-24 md:pb-12">
+      <div className="learn-rise relative z-10 mx-auto w-full max-w-5xl px-6 pb-28 pt-24 lg:pb-12">
         <h1 className="text-[2.375rem] leading-[1.35] md:text-6xl md:leading-[1.25]">
           {lang === 'th' ? (
             <>
