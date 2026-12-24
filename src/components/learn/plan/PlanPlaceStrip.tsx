@@ -9,24 +9,24 @@ export default function PlanPlaceStrip({
   status,
   lang,
   selectedSlug,
-  coverSrc,
   onSelect,
 }: {
   spots: PhotoSpotDetail[]
   status: 'loading' | 'ready' | 'empty' | 'error'
   lang: LearnLang
   selectedSlug: string
-  coverSrc: string
   onSelect: (slug: string) => void
 }) {
   const scrollerRef = useRef<HTMLUListElement>(null)
-  const seen = new Set<string>()
-  if (coverSrc) seen.add(coverSrc)
 
   useEffect(() => {
-    const selected = scrollerRef.current?.querySelector<HTMLElement>('[data-selected="true"]')
+    // เลื่อนเฉพาะแถบนี้ ไม่ใช้ scrollIntoView เพราะจะดึงทั้งหน้าลงมาด้วย
+    const scroller = scrollerRef.current
+    const selected = scroller?.querySelector<HTMLElement>('[data-selected="true"]')
+    if (!scroller || !selected) return
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    selected?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', inline: 'nearest', block: 'nearest' })
+    const offset = selected.getBoundingClientRect().left - scroller.getBoundingClientRect().left
+    scroller.scrollBy({ left: offset, behavior: reduce ? 'auto' : 'smooth' })
   }, [selectedSlug, spots.length])
 
   function scrollCards(direction: number) {
@@ -39,14 +39,14 @@ export default function PlanPlaceStrip({
   }
 
   if (status === 'loading') {
-    return <p className="mt-4 text-sm text-[#656e66]">{lang === 'th' ? 'กำลังโหลดจุดหมายจากคลังภาพ' : 'Loading places from the photo library'}</p>
+    return <p className="mt-4 text-sm text-[#57524B]">{lang === 'th' ? 'กำลังโหลดจุดหมาย' : 'Loading places'}</p>
   }
   if (status === 'error' || spots.length === 0) {
     return (
       <p className="mt-4 text-sm leading-6 text-[#775e3e]">
         {lang === 'th'
-          ? 'ยังโหลดจุดหมายจากคลังภาพไม่ได้ แผนส่วนอื่นยังกรอกได้'
-          : 'The photo library did not load. The rest of the plan can still be filled in.'}
+          ? 'ยังโหลดจุดหมายไม่ได้ แผนส่วนอื่นยังกรอกได้'
+          : 'Places did not load. The rest of the plan can still be filled in.'}
       </p>
     )
   }
@@ -54,19 +54,19 @@ export default function PlanPlaceStrip({
   return (
     <div className="mt-4">
       <div className="mb-2 flex items-center justify-between gap-2">
-        <p className="text-sm font-bold">{lang === 'th' ? 'เลือกจุดหมายจากคลังภาพ' : 'Choose a place from the photo library'}</p>
+        <p className="text-sm font-bold">{lang === 'th' ? 'เลือกจุดหมาย' : 'Choose a place'}</p>
         <div className="flex gap-2">
           <button
             type="button"
             onClick={() => scrollCards(-1)}
-            className="inline-flex min-h-11 items-center rounded-full bg-[#edf1eb] px-3 text-sm font-bold text-[#31594d]"
+            className="inline-flex min-h-11 items-center rounded-full bg-[#F2F0ED] px-3 text-sm font-bold text-[#181614]"
           >
             {lang === 'th' ? 'ก่อนหน้า' : 'Previous'}
           </button>
           <button
             type="button"
             onClick={() => scrollCards(1)}
-            className="inline-flex min-h-11 items-center rounded-full bg-[#edf1eb] px-3 text-sm font-bold text-[#31594d]"
+            className="inline-flex min-h-11 items-center rounded-full bg-[#F2F0ED] px-3 text-sm font-bold text-[#181614]"
           >
             {lang === 'th' ? 'ถัดไป' : 'Next'}
           </button>
@@ -79,8 +79,6 @@ export default function PlanPlaceStrip({
       >
         {spots.map((spot) => {
           const src = spotImage(spot)
-          const showImage = Boolean(src) && !seen.has(src)
-          if (src) seen.add(src)
           const title = placeName(spot.title_en, spot.title_th)
           const selected = spot.slug === selectedSlug
           return (
@@ -89,16 +87,16 @@ export default function PlanPlaceStrip({
                 type="button"
                 aria-pressed={selected}
                 onClick={() => onSelect(spot.slug)}
-                className={`block min-h-11 w-full overflow-hidden rounded-2xl bg-white text-left ${
-                  selected ? 'ring-2 ring-[#f4b836]' : ''
+                className={`block min-h-11 w-full overflow-hidden rounded-2xl bg-[#F7F6F4] text-left ${
+                  selected ? 'ring-2 ring-[#F7C52E]' : ''
                 }`}
               >
-                {showImage ? (
+                {src ? (
                   <img src={src} alt="" className="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" />
                 ) : null}
                 <span className="block px-2 py-2 text-xs font-bold leading-4">{title}</span>
                 {selected ? (
-                  <span className="block px-2 pb-2 text-[11px] font-bold text-[#31594d]">
+                  <span className="block px-2 pb-2 text-[11px] font-bold text-[#181614]">
                     {lang === 'th' ? 'เลือกอยู่' : 'Selected'}
                   </span>
                 ) : null}

@@ -24,9 +24,9 @@ export default function LearnFooter({ lang }: { lang: LearnLang }) {
   const socials = enabledSocialProfiles().filter((social) => social.id !== 'facebook')
 
   return (
-    <footer className="mt-8 rounded-3xl bg-[#31594d] px-4 py-4 text-sm text-white">
+    <footer className="mt-8 rounded-[32px] bg-[#181614] px-6 py-6 text-sm text-white">
       <p className="font-bold">{BRAND_NAME}</p>
-      <p className="mt-1 max-w-md leading-6 text-[#d7e4dc]">
+      <p className="mt-1 max-w-md leading-6 text-[#E4DFD7]">
         {lang === 'th'
           ? 'ทริปถ่ายภาพกลุ่มเล็กในออสเตรเลียและนิวซีแลนด์'
           : 'Small-group photo trips in Australia and New Zealand'}
@@ -40,7 +40,7 @@ export default function LearnFooter({ lang }: { lang: LearnLang }) {
               to={item.to}
               aria-label={label}
               title={label}
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#f4b836] text-[#1c2a26]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white"
             >
               <LearnIcon icon={item.to === '/' ? NAV_ICONS['/learn'] : NAV_ICONS[item.to]} />
             </Link>
@@ -74,7 +74,7 @@ export default function LearnFooter({ lang }: { lang: LearnLang }) {
               title={social.label}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#edf1eb] text-[#31594d]"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-white/15 text-white"
             >
               <Icon className="h-5 w-5" aria-hidden />
             </a>
