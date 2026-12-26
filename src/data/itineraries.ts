@@ -831,6 +831,67 @@ export const TRIP_ITINERARIES: Record<string, TripItinerary> = {
       },
     ],
   },
+  /** Hobart loop, 22–25 Jan 2027 */
+  'TAS-SU-JAN22_25': {
+    detailed: true,
+    headerNote: {
+      en: 'Times depend on light, weather and road conditions.',
+      th: 'เวลาปรับตามแสง อากาศ และถนน',
+    },
+    days: [
+      {
+        day: 1,
+        title: { en: 'Day 1 — Bruny Island and Mt Wellington', th: 'วัน 1 — Bruny Island และ Mt Wellington' },
+        subtitle: { en: 'Hobart → Bruny Island → Mt Wellington', th: 'Hobart → Bruny Island → Mt Wellington' },
+        events: [
+          { time: 'Day plan', category: 'activity', description: { en: 'Ferry to Bruny Island — fresh oysters, then the timber steps up to The Neck lookout', th: 'นั่งเรือข้ามไป Bruny Island แวะชิมหอยนางรมสด แล้วเดินขึ้นบันไดไม้ไปจุดชมวิว The Neck' } },
+          { time: 'Sunset', category: 'activity', description: { en: 'Sunset from Mt Wellington, then wait for the city lights', th: 'รอพระอาทิตย์ตกบน Mt Wellington แล้วอยู่ต่อให้ไฟเมืองติด' } },
+          { time: 'Night', category: 'stay', description: { en: 'Overnight Hobart', th: 'นอน Hobart' } },
+        ],
+        note: {
+          en: 'It is windy and much colder on the summit than in the city — bring a windproof jacket.',
+          th: 'ข้างบนลมแรงและหนาวกว่าในเมืองมาก เตรียมเสื้อกันลมไว้',
+        },
+      },
+      {
+        day: 2,
+        title: { en: 'Day 2 — Richmond and the lavender fields', th: 'วัน 2 — Richmond และทุ่งลาเวนเดอร์' },
+        subtitle: { en: 'Richmond → Lavender → Launceston', th: 'Richmond → ลาเวนเดอร์ → Launceston' },
+        events: [
+          { time: 'Morning', category: 'activity', description: { en: 'Richmond — relaxed portraits by the river under the old stone bridge', th: 'Richmond เมืองเก่า ถ่ายพอร์ตเทรตสบายๆ ริมน้ำใต้สะพานหิน' } },
+          { time: 'Day plan', category: 'activity', description: { en: 'Bridestowe lavender fields', th: 'ทุ่งลาเวนเดอร์ Bridestowe' } },
+          { time: 'Night', category: 'stay', description: { en: 'Overnight Launceston', th: 'นอน Launceston' } },
+        ],
+        note: {
+          en: 'We visit late in the lavender season. Colour depends on the weather and that year\'s harvest and is not guaranteed.',
+          th: 'เราไปช่วงปลายฤดูลาเวนเดอร์ สีจะเหลือแค่ไหนขึ้นกับอากาศและการเก็บเกี่ยวปีนั้น ไม่การันตี',
+        },
+      },
+      {
+        day: 3,
+        title: { en: 'Day 3 — Jacob\'s Ladder and Bay of Fires', th: 'วัน 3 — Jacob\'s Ladder และ Bay of Fires' },
+        subtitle: { en: 'Jacob\'s Ladder → Bay of Fires → St Helens', th: 'Jacob\'s Ladder → Bay of Fires → St Helens' },
+        events: [
+          { time: 'Day plan', category: 'activity', description: { en: 'Jacob\'s Ladder, Ben Lomond — the zigzag cliff road seen from above', th: 'Jacob\'s Ladder ที่ Ben Lomond ถนนซิกแซกไต่หน้าผา ชมวิวจากข้างบน' } },
+          { time: 'Evening', category: 'activity', description: { en: 'Bay of Fires — orange rocks against clear green water', th: 'Bay of Fires โขดหินสีส้มตัดกับน้ำสีเขียวใส ช่วงแสงเย็น' } },
+          { time: 'Night', category: 'stay', description: { en: 'Overnight St Helens', th: 'นอน St Helens' } },
+        ],
+        note: {
+          en: 'The rocks are slippery — wear shoes with good grip.',
+          th: 'หินลื่น ใส่รองเท้าดอกยางดีๆ',
+        },
+      },
+      {
+        day: 4,
+        title: { en: 'Day 4 — Bicheno, then fly home', th: 'วัน 4 — Bicheno แล้วบินกลับบ้าน' },
+        subtitle: { en: 'Bicheno → Hobart → Airport', th: 'Bicheno → Hobart → สนามบิน' },
+        events: [
+          { time: 'Day plan', category: 'activity', description: { en: 'Bicheno stop on the way back to Hobart', th: 'แวะ Bicheno ระหว่างทางกลับ Hobart' } },
+          { time: 'Departure', category: 'flight', description: { en: 'Fly home from Hobart', th: 'บินกลับจาก Hobart' } },
+        ],
+      },
+    ],
+  },
   'WA-4D3N': {
     detailed: true,
     headerNote: {

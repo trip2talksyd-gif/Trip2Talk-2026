@@ -15,7 +15,7 @@ import {
   TripsSection,
   WhySection,
 } from '../../components/home/HomeV7Sections'
-import { upcomingDate, useBi, useHomeTours } from '../../components/home/homeV7Hooks'
+import { nextDeparture, useBi, useHomeTours } from '../../components/home/homeV7Hooks'
 import { HOME_GALLERY, HOME_HERO } from '../../data/homeContent'
 import { useLang } from '../../hooks/useLang'
 import JsonLd from '../../components/seo/JsonLd'
@@ -118,7 +118,7 @@ export default function HomePage() {
   return (
     <div className="bg-cream-app text-ink">
       <JsonLd id="jsonld-home" data={homeStructuredData()} />
-      <HomeHero nextDate={tours?.map((tour) => upcomingDate(tour)).find(Boolean) ?? null} />
+      <HomeHero nextDate={nextDeparture(tours)} />
       <WhySection />
       <DaySection />
       <SaenSection openTrips={tours ? tours.length : null} />

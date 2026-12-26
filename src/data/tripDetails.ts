@@ -247,6 +247,24 @@ export const TRIP_DETAILS: Record<string, TripDetailContent> = {
       th: ['ตั๋วเครื่องบิน (เราช่วยจอง)', 'ค่าอาหาร', 'ประกันการเดินทาง'],
     },
   },
+  'TAS-SU-JAN22_25': {
+    tagline: {
+      en: 'Four summer days around Tasmania with a photographer who drives — islands, lavender and the orange rocks of Bay of Fires. Start and finish in Hobart.',
+      th: 'แทสเมเนียหน้าร้อน 4 วัน กับช่างภาพที่ขับรถให้ด้วย เที่ยวเกาะ ทุ่งลาเวนเดอร์ และโขดหินสีส้ม Bay of Fires เริ่มและจบที่ Hobart',
+    },
+    highlights: {
+      en: ['The Neck, Bruny Island', 'Hobart lights from Mt Wellington', 'Bridestowe lavender', "Jacob's Ladder", 'Bay of Fires'],
+      th: ['The Neck ที่ Bruny Island', 'ไฟเมือง Hobart จาก Mt Wellington', 'ทุ่งลาเวนเดอร์ Bridestowe', "Jacob's Ladder", 'Bay of Fires'],
+    },
+    includes: {
+      en: ['3 nights accommodation', 'Vehicle and driver', 'Professional photographer'],
+      th: ['ที่พัก 3 คืน', 'รถพร้อมคนขับ', 'ช่างภาพมืออาชีพ'],
+    },
+    excludes: {
+      en: ['Flights Sydney ⇄ Hobart (we can help you book)', 'Meals', 'Travel insurance'],
+      th: ['ตั๋วเครื่องบิน Sydney ⇄ Hobart (เราช่วยจองได้)', 'ค่าอาหาร', 'ประกันการเดินทาง'],
+    },
+  },
   'TAS-LH-4D3N': {
     tagline: {
       en: 'Launceston to Hobart, fully coordinated — lavender, Cradle Mountain, aurora missions. Fly in; we do the rest.',
