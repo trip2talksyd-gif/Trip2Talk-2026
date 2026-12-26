@@ -657,7 +657,7 @@ export default function TripDetailPage() {
 
           {/* Desktop: sit with included / not included, before the sidebar book button. */}
           <div className={`hidden lg:block ${pane('details')}`}>
-            <PhotoLimitsNotice headingId="photo-limits-title" />
+            <PhotoLimitsNotice headingId="photo-limits-title" tripCode={tour.trip_code} />
           </div>
 
           {details?.accommodationNote && (
@@ -769,7 +769,7 @@ export default function TripDetailPage() {
         <div className={`order-1 space-y-4 lg:order-2 ${pane('details')}`}>
           {/* Mobile: the price card and its book button come first, so the notice sits just above them. */}
           <div className="lg:hidden">
-            <PhotoLimitsNotice headingId="photo-limits-title-mobile" />
+            <PhotoLimitsNotice headingId="photo-limits-title-mobile" tripCode={tour.trip_code} />
           </div>
           <TripPricingCard
             tour={tour}
