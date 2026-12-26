@@ -223,7 +223,7 @@ export default function PublicLayout() {
       </header>
 
       <div className="app-scroll" data-app-scroll>
-        <main className={`mx-auto w-full max-w-[1280px] flex-1 px-4 pb-0 text-ink sm:px-6 lg:px-10 ${onHome ? 'pt-0' : 'pt-4'}`}>
+        <main className={`mx-auto w-full flex-1 px-4 pb-0 text-ink sm:px-6 lg:px-10 ${onHome ? 'max-w-none pt-0' : 'max-w-[1280px] pt-4'}`}>
           <Suspense fallback={null}>
             <Outlet />
           </Suspense>
