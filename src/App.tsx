@@ -22,15 +22,6 @@ import FavoritesPage from './pages/public/FavoritesPage'
 import MyTripPage from './pages/public/MyTripPage'
 import AccountPage from './pages/public/AccountPage'
 import LineGuidePage from './pages/public/LineGuidePage'
-import LearnLayout from './components/learn/LearnLayout'
-import LearnHomePage from './pages/learn/LearnHomePage'
-import LearnGuidesPage from './pages/learn/LearnGuidesPage'
-import LearnGuidePage from './pages/learn/LearnGuidePage'
-import LearnPlacesPage from './pages/learn/LearnPlacesPage'
-import LearnPlacePage from './pages/learn/LearnPlacePage'
-import LearnPlanPage from './pages/learn/LearnPlanPage'
-import LearnPreviewPage from './pages/learn/LearnPreviewPage'
-import LearnSpotAlias from './pages/learn/LearnSpotAlias'
 import PhotoGuideHubPage from './pages/public/PhotoGuideHubPage'
 import PosingGuidePage from './pages/public/PosingGuidePage'
 import CameraGuidePage from './pages/public/CameraGuidePage'
@@ -72,20 +63,13 @@ export function AppRoutes() {
       <CanonicalPathRepair />
       <ScrollToTop />
       <Routes>
-        <Route path="learn" element={<LearnLayout />}>
-          <Route index element={<LearnHomePage />} />
-          <Route path="guides" element={<LearnGuidesPage />} />
-          <Route path="guides/:slug" element={<LearnGuidePage />} />
-          <Route path="places" element={<LearnPlacesPage />} />
-          <Route path="places/:slug" element={<LearnPlacePage />} />
-          <Route path="plan" element={<LearnPlanPage />} />
-          <Route path="preview" element={<LearnPreviewPage />} />
-        </Route>
-        <Route path="discover" element={<Navigate to="/learn/places" replace />} />
-        <Route path="discover/spot/:id" element={<LearnSpotAlias />} />
-        <Route path="spots" element={<Navigate to="/learn/places" replace />} />
-        <Route path="spots/:slug" element={<LearnSpotAlias />} />
-        <Route path="photo-spots" element={<Navigate to="/learn/places" replace />} />
+        <Route path="learn" element={<Navigate to="/" replace />} />
+        <Route path="learn/*" element={<Navigate to="/" replace />} />
+        <Route path="discover" element={<Navigate to="/gallery" replace />} />
+        <Route path="discover/spot/:id" element={<Navigate to="/gallery" replace />} />
+        <Route path="spots" element={<Navigate to="/gallery" replace />} />
+        <Route path="spots/:slug" element={<Navigate to="/gallery" replace />} />
+        <Route path="photo-spots" element={<Navigate to="/gallery" replace />} />
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
           <Route path="experience" element={<ExperiencePage />} />

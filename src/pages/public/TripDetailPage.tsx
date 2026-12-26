@@ -59,6 +59,7 @@ import SplitFlapPrice from '../../components/ui/SplitFlapPrice'
 import TripPhotoHero from '../../components/trips/TripPhotoHero'
 import TripQuickFacts from '../../components/trips/TripQuickFacts'
 import TripPricingCard from '../../components/trips/TripPricingCard'
+import PhotoLimitsNotice from '../../components/trips/PhotoLimitsNotice'
 import TripBookButton from '../../components/trips/TripBookButton'
 import TripStickyBookBar from '../../components/trips/TripStickyBookBar'
 import AuroraTracker from '../../components/trips/AuroraTracker'
@@ -654,6 +655,11 @@ export default function TripDetailPage() {
             )}
           </div>
 
+          {/* Desktop: sit with included / not included, before the sidebar book button. */}
+          <div className={`hidden lg:block ${pane('details')}`}>
+            <PhotoLimitsNotice headingId="photo-limits-title" />
+          </div>
+
           {details?.accommodationNote && (
             <section
               className={`rounded-editorial border border-line bg-mint-100/80 p-4 ${pane('details')}`}
@@ -760,7 +766,11 @@ export default function TripDetailPage() {
           </Link>
         </div>
 
-        <div className={`order-1 lg:order-2 ${pane('details')}`}>
+        <div className={`order-1 space-y-4 lg:order-2 ${pane('details')}`}>
+          {/* Mobile: the price card and its book button come first, so the notice sits just above them. */}
+          <div className="lg:hidden">
+            <PhotoLimitsNotice headingId="photo-limits-title-mobile" />
+          </div>
           <TripPricingCard
             tour={tour}
             includes={details?.includes.en ?? []}

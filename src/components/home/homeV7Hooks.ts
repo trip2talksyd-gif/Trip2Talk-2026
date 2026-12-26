@@ -36,7 +36,9 @@ export function upcomingDate(t: Tour, today = todayIso()): string | null {
 function homeTripList(rows: Tour[]): Tour[] {
   const today = todayIso()
   const byName = new Map<string, Tour>()
-  for (const t of sortToursForListing(rows)) {
+  // Uluru trips are on commercial hold until park permit is issued.
+  const visibleRows = rows.filter((t) => !t.trip_code.toUpperCase().startsWith('ULU'))
+  for (const t of sortToursForListing(visibleRows)) {
     const key = (t.name_en || t.trip_code).trim().toLowerCase()
     const prev = byName.get(key)
     if (!prev) {

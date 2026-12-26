@@ -656,7 +656,9 @@ export const TRIP_GALLERY_CATEGORY: Record<string, GalleryCategory> = {
 export type GalleryFilter = 'all' | GalleryCategory
 
 export function filterGalleryPhotos(filter: GalleryFilter): GalleryPhoto[] {
-  if (filter === 'all') return GALLERY_PHOTOS
+  // Uluru / Outback commercial photos are on hard hold until park permit is issued.
+  if (filter === 'outback') return []
+  if (filter === 'all') return GALLERY_PHOTOS.filter((p) => p.category !== 'outback')
   return GALLERY_PHOTOS.filter((p) => p.category === filter)
 }
 

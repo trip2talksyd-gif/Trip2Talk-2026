@@ -10,7 +10,6 @@ import type { TranslationKey } from '../../i18n/translations'
 import BrandLogo from '../brand/BrandLogo'
 import { FooterPaymentIcons } from '../booking/SquareAcceptedPaymentIcons'
 
-const STREET_ADDRESS = '33/14 Jubilee Ave, Warriewood NSW 2102'
 const ABN = 'ABN 81 951 461 769'
 
 const navLinks: { to: string; key: TranslationKey }[] = [
@@ -91,7 +90,6 @@ export default function PublicFooter() {
                 {channel.href.replace(/^(mailto:|tel:)/, '')}
               </a>
             ))}
-            <p className={`${colLink} hover:text-[#a9c4bd]`}>{STREET_ADDRESS}</p>
             <a
               href={FACEBOOK_MESSENGER_URL}
               target="_blank"

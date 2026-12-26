@@ -1,6 +1,6 @@
 import { Suspense } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { ArrowLeft, Menu, User, X } from 'lucide-react'
+import { Menu, User, X } from 'lucide-react'
 import { useState } from 'react'
 import { useLang } from '../../hooks/useLang'
 import InstallPrompt from '../InstallPrompt'
@@ -177,30 +177,9 @@ export default function PublicLayout() {
           </div>
         </div>
 
-        <Link
-          to="/learn"
-          className={`flex min-h-11 items-center justify-center gap-2 px-4 text-sm font-bold ${
-            onHome
-              ? 'border-t border-white/15 bg-white/10 text-white backdrop-blur-xl'
-              : 'bg-[#31594d] text-white'
-          }`}
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          {t('nav.backToApp')}
-        </Link>
-
         {menuOpen && (
           <nav className="max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-t border-line bg-card px-4 py-3 pb-24 lg:hidden">
             <ul className="space-y-1">
-              <li>
-                <NavLink
-                  to="/learn"
-                  onClick={() => setMenuOpen(false)}
-                  className="block rounded-2xl bg-[#31594d] px-3 py-3 text-sm font-bold text-white"
-                >
-                  {t('nav.backToApp')}
-                </NavLink>
-              </li>
               {menuLinks.map(({ to, key }) => (
                 <li key={to}>
                   <NavLink
