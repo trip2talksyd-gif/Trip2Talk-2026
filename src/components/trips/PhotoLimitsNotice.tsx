@@ -1,9 +1,22 @@
 import { Camera } from 'lucide-react'
 import BiText from '../ui/BiText'
-import { PHOTO_LIMITS_ITEMS, PHOTO_LIMITS_TITLE } from '../../data/photoLimitsNotice'
+import {
+  PHOTO_LIMITS_ITEMS,
+  PHOTO_LIMITS_TITLE,
+  PHOTO_LIMITS_ULURU_ITEM,
+} from '../../data/photoLimitsNotice'
 
 /** Shared photography-limits notice. Text lives in photoLimitsNotice.ts. */
-export default function PhotoLimitsNotice({ headingId }: { headingId: string }) {
+export default function PhotoLimitsNotice({
+  headingId,
+  tripCode,
+}: {
+  headingId: string
+  tripCode: string
+}) {
+  const items = tripCode.toUpperCase().startsWith('ULU')
+    ? [...PHOTO_LIMITS_ITEMS, PHOTO_LIMITS_ULURU_ITEM]
+    : PHOTO_LIMITS_ITEMS
   return (
     <section
       className="rounded-editorial border border-line bg-cream p-4"
@@ -22,7 +35,7 @@ export default function PhotoLimitsNotice({ headingId }: { headingId: string }) 
         </h2>
       </div>
       <ul className="mt-2 space-y-2 text-sm leading-relaxed text-ink/80">
-        {PHOTO_LIMITS_ITEMS.map((item) => (
+        {items.map((item) => (
           <li key={item.en} className="flex gap-2">
             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-700" aria-hidden />
             <BiText

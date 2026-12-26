@@ -30,3 +30,9 @@ export const PHOTO_LIMITS_ITEMS = [
     th: 'หากต้องเปลี่ยนจุดถ่าย เราจะแจ้งให้ทราบและจัดจุดอื่นที่เหมาะสมให้',
   },
 ] as const
+
+/** Extra line for Uluru trips only. Sacred sites there must not be photographed. */
+export const PHOTO_LIMITS_ULURU_ITEM = {
+  en: "Uluru and Kata Tjuta have sacred sites where photography is not allowed. Please follow the signs and your photographer's guidance.",
+  th: 'ที่ Uluru และ Kata Tjuta มีจุดศักดิ์สิทธิ์ที่ห้ามถ่ายภาพ กรุณาทำตามป้ายและคำแนะนำของช่างภาพ',
+} as const
