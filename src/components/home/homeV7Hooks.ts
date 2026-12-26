@@ -28,6 +28,12 @@ export function upcomingDate(t: Tour, today = todayIso()): string | null {
   return d && d >= today ? d : null
 }
 
+/** The soonest upcoming departure across the list, whatever order the cards are in. */
+export function nextDeparture(tours: Tour[] | null, today = todayIso()): string | null {
+  const dates = (tours ?? []).map((t) => upcomingDate(t, today)).filter((d): d is string => d !== null)
+  return dates.sort()[0] ?? null
+}
+
 /**
  * Same catalog as /trips, minus duplicates: one card per trip name
  * (several dated rounds share a name), preferring the soonest upcoming round.

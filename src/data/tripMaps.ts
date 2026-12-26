@@ -79,7 +79,21 @@ const MAPS: Record<string, TripMapConfig> = {
   },
 }
 
+/** Departures whose route differs from the regional default. */
+const TRIP_MAPS: Record<string, TripMapConfig> = {
+  'TAS-SU-JAN22_25': {
+    center: '-42.1,147.8',
+    zoom: 7,
+    markers: '-42.8821,147.3272,orange1|-41.3203,148.2489,lightblue1',
+    path: 'color:0xe2734add|weight:4|-42.8821,147.3272|-41.4332,147.1441|-41.3203,148.2489|-42.8821,147.3272',
+    caption: { en: 'Hobart → Bay of Fires → Hobart', th: 'โฮบาร์ต → Bay of Fires → โฮบาร์ต' },
+    fallbackSeed: 'tas-route-map',
+  },
+}
+
 export function getTripMap(tripCode: string): TripMapConfig {
+  const exact = TRIP_MAPS[tripCode.trim().toUpperCase()]
+  if (exact) return exact
   const prefix = tripCode.split('-')[0]?.toUpperCase() ?? ''
   return (
     MAPS[prefix] ?? {
