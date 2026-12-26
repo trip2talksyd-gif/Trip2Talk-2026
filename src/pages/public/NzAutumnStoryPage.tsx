@@ -101,7 +101,7 @@ export default function NzAutumnStoryPage() {
       objectPosition: 'center 45%',
       label: '02 / 05 · ROUTE',
       title: 'เส้นทาง',
-      lines: ['Queenstown · Arrowtown · Wanaka · Lindis Pass · Aoraki/Mt Cook · Pukaki · Tekapo · Milford Sound'],
+      lines: ['Queenstown · Arrowtown · Te Anau · Milford Sound · Moeraki · Aoraki/Mt Cook · Tekapo · Pukaki · Lindis Pass · Glenorchy'],
     },
     {
       id: 'tekapo',

@@ -109,8 +109,99 @@ export type ItineraryDay = {
   note?: { en: string; th: string }
 }
 
-/** NZ-6D5N Autumn & Winter share the same South Island route */
-const NZ_AUTUMN_WINTER_DAYS: ItineraryDay[] = [
+/** NZ-6D5N Autumn — Queenstown loop (5–10 Apr 2027 departure) */
+const NZ_AUTUMN_DAYS: ItineraryDay[] = [
+  {
+    day: 1,
+    title: { en: 'Day 1 — Autumn leaves in Arrowtown', th: 'วัน 1 — ตามหาใบไม้ที่ Arrowtown' },
+    subtitle: { en: 'Queenstown → Arrowtown → Te Anau', th: 'Queenstown → Arrowtown → Te Anau' },
+    events: [
+      { time: '06:15', category: 'flight', description: { en: 'Depart Sydney — direct Jetstar flight', th: 'ออกจากซิดนีย์ บินตรง Jetstar' } },
+      { time: '11:10', category: 'flight', description: { en: 'Arrive Queenstown — vehicle pickup', th: 'ถึง Queenstown รับรถ' } },
+      { time: '13:00', category: 'activity', description: { en: 'Arrowtown — lunch and early autumn colours', th: 'Arrowtown มื้อเที่ยง ถ่ายใบไม้เริ่มเปลี่ยนสี' } },
+      { time: '18:00', category: 'stay', description: { en: 'Arrive Te Anau — evening light by the lake, overnight Te Anau (night 1)', th: 'ถึง Te Anau แสงเย็นริมทะเลสาบ นอน Te Anau (คืนที่ 1)' } },
+    ],
+    note: {
+      en: 'About 3 hours of driving',
+      th: 'นั่งรถราว 3 ชม.',
+    },
+  },
+  {
+    day: 2,
+    title: { en: 'Day 2 — Milford Sound cruise', th: 'วัน 2 — ล่องเรือ Milford Sound' },
+    subtitle: { en: 'Te Anau → Milford Sound → Te Anau', th: 'Te Anau → Milford Sound → Te Anau' },
+    events: [
+      { time: '11:00', category: 'activity', description: { en: 'Milford Sound cruise (own expense)', th: 'ล่องเรือ Milford Sound (ค่าเรือจ่ายเอง)' } },
+      { time: '16:15', category: 'stay', description: { en: 'Back in Te Anau — overnight Te Anau (night 2)', th: 'กลับถึง Te Anau นอน Te Anau (คืนที่ 2)' } },
+    ],
+  },
+  {
+    day: 3,
+    title: { en: 'Day 3 — Sunset at Moeraki Boulders', th: 'วัน 3 — แสงเย็นที่หินกลม Moeraki' },
+    subtitle: { en: 'Te Anau → Dunedin → Moeraki', th: 'Te Anau → Dunedin → Moeraki' },
+    events: [
+      { time: '09:00', category: 'activity', description: { en: 'Depart — a slower start today', th: 'ออกเดินทาง วันนี้ตื่นสายได้' } },
+      { time: '12:30', category: 'meal', description: { en: 'Lunch stop on the way', th: 'แวะมื้อเที่ยงระหว่างทาง' } },
+      { time: '14:30', category: 'stay', description: { en: 'Arrive Moeraki — check in and rest', th: 'ถึง Moeraki เช็กอิน พักผ่อน' } },
+      { time: '17:15', category: 'activity', description: { en: 'Photograph the Moeraki Boulders on the beach', th: 'ถ่ายรูป Moeraki Boulders ริมทะเล' } },
+      { time: '18:15', category: 'activity', description: { en: 'Sunset — overnight Moeraki', th: 'พระอาทิตย์ตก นอน Moeraki' } },
+    ],
+    note: {
+      en: 'About 4.5 hours of driving',
+      th: 'นั่งรถราว 4.5 ชม.',
+    },
+  },
+  {
+    day: 4,
+    title: { en: 'Day 4 — Mt Cook trek and stargazing', th: 'วัน 4 — เทรค Mt Cook และล่าดาว' },
+    subtitle: { en: 'Moeraki → Mt Cook → Tekapo', th: 'Moeraki → Mt Cook → Tekapo' },
+    events: [
+      { time: '07:30', category: 'activity', description: { en: 'Depart Moeraki', th: 'ออกเดินทาง' } },
+      { time: '10:45', category: 'meal', description: { en: 'Arrive Mt Cook — eat before the walk', th: 'ถึง Mt Cook กินข้าวก่อนเดิน' } },
+      { time: '11:30', category: 'activity', description: { en: 'Hooker Valley trek — 10 km, about 4 hours', th: 'เทรค Hooker Valley 10 กม. ราว 4 ชม.' } },
+      { time: '17:15', category: 'activity', description: { en: 'Arrive Tekapo — evening light by the lake', th: 'ถึง Tekapo แสงเย็นริมทะเลสาบ' } },
+      { time: '19:50', category: 'activity', description: { en: 'Star photography if the sky is clear — overnight Lake Tekapo', th: 'ถ่ายดาว ถ้าฟ้าเปิด นอน Lake Tekapo' } },
+    ],
+    note: {
+      en: 'About 4.5 hours of driving. This is the biggest walking day — you can walk a shorter section and wait for the group.',
+      th: 'นั่งรถราว 4.5 ชม. วันนี้เดินเยอะที่สุดของทริป เดินไม่ไหวบอกได้ เลือกเดินช่วงสั้นๆ แล้วพักรอได้',
+    },
+  },
+  {
+    day: 5,
+    title: { en: 'Day 5 — Stone church and golden tussock', th: 'วัน 5 — โบสถ์หินและทุ่งหญ้าสีทอง' },
+    subtitle: { en: 'Tekapo → Lindis Pass → Queenstown', th: 'Tekapo → Lindis Pass → Queenstown' },
+    events: [
+      { time: '07:00', category: 'activity', description: { en: 'Morning light at the stone church, Lake Tekapo', th: 'แสงเช้าที่โบสถ์หิน Lake Tekapo' } },
+      { time: '10:00', category: 'activity', description: { en: 'Lake Pukaki — the blue lake', th: 'Lake Pukaki ทะเลสาบสีฟ้า' } },
+      { time: '12:00', category: 'activity', description: { en: 'Lindis Pass — golden tussock hills', th: 'Lindis Pass ทุ่งหญ้าสีทอง' } },
+      { time: '15:30', category: 'stay', description: { en: 'Arrive Queenstown — free time, overnight Queenstown', th: 'ถึง Queenstown เดินเล่นตามสบาย นอน Queenstown' } },
+    ],
+    note: {
+      en: 'About 3.5 hours of driving',
+      th: 'นั่งรถราว 3.5 ชม.',
+    },
+  },
+  {
+    day: 6,
+    title: { en: 'Day 6 — Glenorchy, then fly home', th: 'วัน 6 — Glenorchy แล้วบินกลับบ้าน' },
+    subtitle: { en: 'Glenorchy → Arrowtown → Airport', th: 'Glenorchy → Arrowtown → สนามบิน' },
+    events: [
+      { time: '07:10', category: 'activity', description: { en: 'Morning light by the lake at Glenorchy', th: 'แสงเช้าริมทะเลสาบ Glenorchy' } },
+      { time: '11:00', category: 'meal', description: { en: 'Arrowtown — autumn leaves and lunch', th: 'Arrowtown ใบไม้และมื้อเที่ยง' } },
+      { time: '13:15', category: 'activity', description: { en: 'Lake Hayes — group photo to close the trip', th: 'Lake Hayes รูปหมู่ปิดทริป' } },
+      { time: '14:30', category: 'activity', description: { en: 'Free time and shopping in Queenstown', th: 'เดินเล่น ซื้อของที่ Queenstown' } },
+      { time: '20:55', category: 'flight', description: { en: 'Fly home — arrive Sydney 22:10', th: 'บินกลับ ถึงซิดนีย์ 22:10' } },
+    ],
+    note: {
+      en: 'About 2 hours of driving',
+      th: 'นั่งรถราว 2 ชม.',
+    },
+  },
+]
+
+/** NZ-6D5N Winter — Wanaka / Fox Glacier route */
+const NZ_WINTER_DAYS: ItineraryDay[] = [
   {
     day: 1,
     title: {
@@ -1553,17 +1644,17 @@ export const TRIP_ITINERARIES: Record<string, TripItinerary> = {
         ],
       },
       autumn: {
-        days: NZ_AUTUMN_WINTER_DAYS,
+        days: NZ_AUTUMN_DAYS,
         seasonNote: {
-          en: 'Autumn departure from $2,350 AUD per person.',
-          th: 'ทริปฤดูใบไม้ร่วง ราคา $2,350 AUD ต่อท่าน',
+          en: 'Autumn departure from $2,350 AUD per person. Times are approximate and change with weather and road conditions.',
+          th: 'ทริปฤดูใบไม้ร่วง ราคา $2,350 AUD ต่อท่าน เวลาโดยประมาณ ปรับตามอากาศและถนน',
         },
       },
       winter: {
-        days: NZ_AUTUMN_WINTER_DAYS,
+        days: NZ_WINTER_DAYS,
         seasonNote: {
-          en: 'Winter departures (Jun–Aug) follow the same route as Autumn — pack thermal layers for alpine conditions.',
-          th: 'ทริปฤดูหนาว (มิ.ย.–ส.ค.) ใช้เส้นทางเดียวกับฤดูใบไม้ร่วง — เตรียมเสื้อกันหนาวสำหรับพื้นที่บนภูเขา',
+          en: 'Winter departures (Jun–Aug) — pack thermal layers for alpine conditions.',
+          th: 'ทริปฤดูหนาว (มิ.ย.–ส.ค.) — เตรียมเสื้อกันหนาวสำหรับพื้นที่บนภูเขา',
         },
       },
     },
