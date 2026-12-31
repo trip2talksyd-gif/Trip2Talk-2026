@@ -5,7 +5,7 @@ import { GUIDE_GALLERY, GUIDE_PLACE_SLUG, LEARN_GUIDES, learnText } from '../../
 import { LearnReviewNotes } from '../../components/learn/LearnNote'
 import LearnSources from '../../components/learn/LearnSources'
 import { NzCaseCards } from '../../components/learn/NzEntryVisuals'
-import LearnPolaroidBanner from '../../components/learn/LearnPolaroidBanner'
+import LearnMorePlaces from '../../components/learn/LearnMorePlaces'
 import LearnVideoList from '../../components/learn/LearnVideoList'
 import { isAustraliaSpot, isNewZealandSpot, LearnSpotSlider } from '../../components/learn/LearnSpotSlider'
 import { spotImage } from '../../components/learn/SpotCover'
@@ -51,52 +51,52 @@ export default function LearnGuidePage() {
 
   return (
     <article>
-      <Link to="/learn/guides" className="text-sm font-semibold text-[#31594d]">
+      <Link to="/learn/guides" className="text-sm font-semibold text-[#181614]">
         {lang === 'th' ? 'กลับไปคู่มือทั้งหมด' : 'All guides'}
       </Link>
-      <p className="mt-4 flex items-center gap-2 text-xs font-bold text-[#507064]">
+      <p className="mt-4 flex items-center gap-2 text-xs font-bold text-[#57524B]">
         <LearnIcon icon={GUIDE_ICONS[guide.slug]} />
         {guide.order}
       </p>
       <h1 className="mt-1 text-3xl font-bold">{learnText(guide.title, lang)}</h1>
-      <p className="mt-2 text-[#656e66]">{learnText(guide.summary, lang)}</p>
+      <p className="mt-2 text-[#57524B]">{learnText(guide.summary, lang)}</p>
       <div className="mt-4">
         <LearnSpotSlider spots={gallery} lang={lang} />
       </div>
       {guide.slug === 'nz-entry' ? (
         <p className="mt-4 text-sm leading-6">
-          <Link to="/learn/guides/australia-visitor-visa-thai-passport" className="font-semibold text-[#31594d] underline">
+          <Link to="/learn/guides/australia-visitor-visa-thai-passport" className="font-semibold text-[#181614] underline">
             {lang === 'th' ? 'วีซ่าท่องเที่ยวออสเตรเลียเป็นอีกคู่มือ' : 'The Australian visitor visa is a different guide'}
           </Link>
         </p>
       ) : null}
       {guide.slug === 'australia-visitor-visa-thai-passport' ? (
         <p className="mt-4 text-sm leading-6">
-          <Link to="/learn/guides/nz-entry" className="font-semibold text-[#31594d] underline">
+          <Link to="/learn/guides/nz-entry" className="font-semibold text-[#181614] underline">
             {lang === 'th' ? 'การเข้านิวซีแลนด์เป็นอีกคู่มือ' : 'Entering New Zealand is a different guide'}
           </Link>
         </p>
       ) : null}
       {guide.slug === 'nz-entry' ? (
         <>
-          <section className="mt-4 rounded-2xl bg-white p-4">
+          <section className="mt-4 rounded-2xl bg-[#F7F6F4] p-4">
             <h2 className="text-lg font-bold">{learnText(guide.steps[0].title, lang)}</h2>
-            <p className="mt-2 text-sm leading-6 text-[#3d4a43]">{learnText(guide.steps[0].body, lang)}</p>
+            <p className="mt-2 text-sm leading-6 text-[#181614]">{learnText(guide.steps[0].body, lang)}</p>
           </section>
           <NzCaseCards cases={guide.steps.slice(1, 5)} lang={lang} />
-          <section className="mt-4 rounded-2xl bg-[#f2eee5] p-4">
+          <section className="mt-4 rounded-2xl bg-[#F2F0ED] p-4">
             <h2 className="text-lg font-bold">{learnText(guide.steps[5].title, lang)}</h2>
-            <p className="mt-2 text-sm leading-6 text-[#3d4a43]">{learnText(guide.steps[5].body, lang)}</p>
+            <p className="mt-2 text-sm leading-6 text-[#181614]">{learnText(guide.steps[5].body, lang)}</p>
           </section>
         </>
       ) : (
         <ol className="mt-6 space-y-4">
           {guide.steps.map((step, index) => (
-            <li key={step.title.th} className="rounded-2xl bg-white p-4">
+            <li key={step.title.th} className="rounded-2xl bg-[#F7F6F4] p-4">
               <h2 className="text-lg font-bold">
                 {index + 1}. {learnText(step.title, lang)}
               </h2>
-              <p className="mt-2 text-sm leading-6 text-[#3d4a43]">{learnText(step.body, lang)}</p>
+              <p className="mt-2 text-sm leading-6 text-[#181614]">{learnText(step.body, lang)}</p>
             </li>
           ))}
         </ol>
@@ -107,7 +107,7 @@ export default function LearnGuidePage() {
       </div>
       <div className="mt-8 space-y-8">
         <LearnVideoList items={videoItems} lang={lang} />
-        <LearnPolaroidBanner spots={bannerPhotos} lang={lang} />
+        <LearnMorePlaces spots={bannerPhotos} lang={lang} />
       </div>
     </article>
   )

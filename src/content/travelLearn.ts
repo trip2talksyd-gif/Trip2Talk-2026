@@ -206,14 +206,7 @@ export const LEARN_SOURCES: LearnSource[] = [
   },
 ]
 
-export const LEARN_REVIEW: LearnCopy = {
-  th: 'ฉบับนี้ยังไม่เผยแพร่ ส่วนที่ไม่มีแหล่งอ้างอิงเป็นวิธีวางแผน ไม่ใช่ราคาหรือกติกาของวันเดินทาง ส่วนที่มีแหล่งให้ดูวันที่ตรวจและเปิดลิงก์อีกครั้งก่อนใช้',
-  en: 'This draft is not published. Sections without a source are planning methods, not prices or rules for your travel date. Where a source is listed, read the check date and open the link again before you use it.',
-}
-
 /** Real photo_spots rows used as travel photos. The caption stays the place name. */
-export const LEARN_HERO_SLUG = 'milford-sound'
-
 export const GUIDE_PLACE_SLUG: Record<string, string> = {
   'budget-time': 'queenstown',
   'city-transport': 'sydney-northern-beaches',
@@ -223,7 +216,7 @@ export const GUIDE_PLACE_SLUG: Record<string, string> = {
   'australia-visitor-visa-thai-passport': 'bruny-island-neck',
 }
 
-/** Guide-page slides. These slugs are not reused on the home cards or the hero. */
+/** Guide-page slides. */
 export const GUIDE_GALLERY: Record<string, string[]> = {
   'australia-visitor-visa-thai-passport': ['sea-cliff-bridge', 'melbourne-city-landmarks'],
   'nz-entry': ['lake-pukaki-peters-lookout', 'aoraki-hooker-valley', 'that-wanaka-tree'],

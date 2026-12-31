@@ -75,7 +75,7 @@ function picture(days: number, feel: TripFeel, style: TripStyle): { th: string; 
   }
   if (coastLong) {
     return {
-      th: 'ทริปยาวที่จัดเส้นทางไว้ในคลังนี้เป็นทะเลสาบและภูเขา ไม่ใช่สัปดาห์บนชายหาด',
+      th: 'ทริปยาวที่เราจัดเส้นทางไว้เป็นทะเลสาบและภูเขา ไม่ใช่สัปดาห์บนชายหาด',
       en: 'The longer arranged trips in this library follow lakes and mountains, not a week of beaches.',
     }
   }

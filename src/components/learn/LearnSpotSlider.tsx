@@ -42,7 +42,7 @@ export function LearnSpotSlider({
 
   return (
     <section
-      className="overflow-hidden rounded-2xl bg-[#e7e4dc]"
+      className="overflow-hidden rounded-2xl bg-[#E4E1DC]"
       aria-roledescription="carousel"
       aria-label={lang === 'th' ? 'ภาพสถานที่' : 'Place photos'}
       tabIndex={0}
@@ -73,32 +73,32 @@ export function LearnSpotSlider({
         className="aspect-[16/9] w-full object-cover sm:aspect-[2/1]"
         decoding="async"
       />
-      <div className="flex items-center gap-2 bg-[#faf9f5] px-2 py-2">
+      <div className="flex items-center gap-2 bg-[#ffffff] px-2 py-2">
         <button
           type="button"
           onClick={() => go(current - 1)}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#edf1eb] text-[#31594d]"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#F2F0ED] text-[#181614]"
           aria-label={lang === 'th' ? 'ภาพก่อนหน้า' : 'Previous photo'}
         >
           <ChevronLeft className="h-5 w-5" aria-hidden />
         </button>
-        <p className="min-w-0 flex-1 text-sm leading-5 text-[#3d4a43]">
+        <p className="min-w-0 flex-1 text-sm leading-5 text-[#181614]">
           <span className="block font-bold">{title}</span>
-          <span className="block text-xs text-[#656e66]">{place}</span>
+          <span className="block text-xs text-[#57524B]">{place}</span>
         </p>
-        <p className="shrink-0 text-xs font-bold text-[#507064]" aria-live="polite">
+        <p className="shrink-0 text-xs font-bold text-[#57524B]" aria-live="polite">
           {current + 1} / {slides.length}
         </p>
         <button
           type="button"
           onClick={() => go(current + 1)}
-          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#edf1eb] text-[#31594d]"
+          className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#F2F0ED] text-[#181614]"
           aria-label={lang === 'th' ? 'ภาพถัดไป' : 'Next photo'}
         >
           <ChevronRight className="h-5 w-5" aria-hidden />
         </button>
       </div>
-      <div className="flex justify-center gap-2 bg-[#faf9f5] pb-3" role="group" aria-label={lang === 'th' ? 'ตำแหน่งภาพ' : 'Photo position'}>
+      <div className="flex justify-center gap-2 bg-[#ffffff] pb-3" role="group" aria-label={lang === 'th' ? 'ตำแหน่งภาพ' : 'Photo position'}>
         {slides.map((item, itemIndex) => (
           <button
             key={item.slug}
@@ -108,7 +108,7 @@ export function LearnSpotSlider({
             onClick={() => go(itemIndex)}
             className="grid h-11 w-11 place-items-center"
           >
-            <span className={`h-2.5 w-2.5 rounded-full ${itemIndex === current ? 'bg-[#31594d]' : 'bg-[#c9d2cb]'}`} />
+            <span className={`h-2.5 w-2.5 rounded-full ${itemIndex === current ? 'bg-[#181614]' : 'bg-[#c9d2cb]'}`} />
           </button>
         ))}
       </div>

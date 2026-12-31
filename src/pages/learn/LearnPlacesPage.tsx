@@ -30,14 +30,14 @@ function SpotThumb({ spot, lang }: { spot: PhotoSpotDetail; lang: LearnOutletCon
     )
   }
   return (
-    <p className="bg-[#e7e4dc] px-3 py-6 text-sm text-[#656e66]">
+    <p className="bg-[#E4E1DC] px-3 py-6 text-sm text-[#57524B]">
       {spot.video_url
         ? lang === 'th'
-          ? 'มีวิดีโอในคลัง แต่ยังไม่มีภาพปก'
+          ? 'มีวิดีโอ แต่ยังไม่มีภาพปก'
           : 'This spot has a video and no cover image.'
         : lang === 'th'
-          ? 'จุดนี้ยังไม่มีรูปในคลัง'
-          : 'This spot has no photo in the library yet.'}
+          ? 'จุดนี้ยังไม่มีรูป'
+          : 'This spot has no photo yet.'}
     </p>
   )
 }
@@ -86,22 +86,22 @@ export default function LearnPlacesPage() {
         <LearnIcon icon={NAV_ICONS['/learn/places']} />
         {lang === 'th' ? 'จุดหมายและมุมถ่ายภาพ' : 'Places and photo spots'}
       </h1>
-      <p className="mt-2 text-sm leading-6 text-[#656e66]">
+      <p className="mt-2 text-sm leading-6 text-[#57524B]">
         {lang === 'th'
-          ? 'รายการจากตาราง photo_spots ชุดเดียวกับ Discover เดิม ชื่อและคำอธิบายเป็นของพี่แสน'
-          : 'The same photo_spots rows as the old Discover page. Names and descriptions are Saen’s.'}
+          ? 'จุดที่พี่แสนไปถ่ายมาแล้ว พร้อมช่วงเวลาที่แสงสวยและข้อควรระวัง'
+          : 'Places Saen has photographed, with the best light and what to watch for.'}
       </p>
       {frames.length > 0 ? (
-        <p className="mt-2 text-sm font-semibold text-[#31594d]">
-          {lang === 'th' ? `101 มุมกล้อง · ${frames.length} จุดในคลัง` : `101 Frames · ${frames.length} spots in the library`}
+        <p className="mt-2 text-sm font-semibold text-[#181614]">
+          {lang === 'th' ? `101 มุมกล้อง · ${frames.length} จุด` : `101 Frames · ${frames.length} spots`}
         </p>
       ) : null}
 
       {source === 'draft' ? (
         <p className="mt-3 text-sm leading-6 text-[#775e3e]">
           {lang === 'th'
-            ? 'ตอนนี้แสดงชุดร่างในเครื่อง เพราะอ่านตารางสดไม่ได้หรือตารางว่าง'
-            : 'Showing the local draft set because the live table could not be read or was empty.'}
+            ? 'โหลดรายการล่าสุดไม่ได้ ตอนนี้แสดงรายการสำรอง'
+            : 'The latest list did not load. Showing a saved list instead.'}
         </p>
       ) : null}
       {status === 'loading' ? <p className="mt-4 text-sm">{lang === 'th' ? 'กำลังโหลดจุดถ่ายภาพ' : 'Loading photo spots'}</p> : null}
@@ -120,7 +120,7 @@ export default function LearnPlacesPage() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder={lang === 'th' ? 'ค้นหาชื่อหรือสถานที่' : 'Search a name or place'}
-          className="min-h-11 w-full rounded-2xl border border-[#e1ded5] bg-white px-4 text-base outline-none focus:border-[#31594d]"
+          className="min-h-11 w-full rounded-2xl border border-[#E4E1DC] bg-white px-4 text-base outline-none focus:border-[#181614]"
         />
       </form>
 
@@ -132,7 +132,7 @@ export default function LearnPlacesPage() {
             aria-pressed={chip === item.id}
             onClick={() => setChip(item.id)}
             className={`min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold ${
-              chip === item.id ? 'bg-[#31594d] text-white' : 'bg-white text-[#3d4a43]'
+              chip === item.id ? 'bg-[#181614] text-white' : 'bg-[#F2F0ED] text-[#181614]'
             }`}
           >
             {lang === 'th' ? item.th : item.en}
@@ -140,12 +140,12 @@ export default function LearnPlacesPage() {
         ))}
       </div>
 
-      <div className="mt-3 inline-flex rounded-full bg-white p-1" role="group" aria-label={lang === 'th' ? 'มุมมอง' : 'View'}>
+      <div className="mt-3 inline-flex rounded-full bg-[#F2F0ED] p-1" role="group" aria-label={lang === 'th' ? 'มุมมอง' : 'View'}>
         <button
           type="button"
           aria-pressed={view === 'list'}
           onClick={() => setView('list')}
-          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${view === 'list' ? 'bg-[#31594d] text-white' : 'text-[#52665c]'}`}
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${view === 'list' ? 'bg-[#181614] text-white' : 'text-[#57524B]'}`}
         >
           <List className="h-5 w-5" aria-hidden />
           {lang === 'th' ? 'รายการ' : 'List'}
@@ -154,7 +154,7 @@ export default function LearnPlacesPage() {
           type="button"
           aria-pressed={view === 'map'}
           onClick={() => setView('map')}
-          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${view === 'map' ? 'bg-[#31594d] text-white' : 'text-[#52665c]'}`}
+          className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${view === 'map' ? 'bg-[#181614] text-white' : 'text-[#57524B]'}`}
         >
           <MapIcon className="h-5 w-5" aria-hidden />
           {lang === 'th' ? 'แผนที่' : 'Map'}
@@ -165,7 +165,7 @@ export default function LearnPlacesPage() {
         <ul className="mt-4 flex gap-3 overflow-x-auto pb-1">
           {frames.map((spot) => (
             <li key={spot.id} className="w-40 shrink-0">
-              <Link to={`/learn/places/${spot.slug}`} className="block overflow-hidden rounded-2xl bg-white">
+              <Link to={`/learn/places/${spot.slug}`} className="block overflow-hidden rounded-2xl bg-[#F7F6F4]">
                 <SpotThumb spot={spot} lang={lang} />
                 <span className="block px-2 py-2 text-sm font-bold">{placeName(spot.title_en, spot.title_th)}</span>
               </Link>
@@ -175,7 +175,7 @@ export default function LearnPlacesPage() {
       ) : null}
 
       {view === 'map' && filtered.length > 0 ? (
-        <div className="mt-4 overflow-hidden rounded-2xl bg-white">
+        <div className="mt-4 overflow-hidden rounded-2xl bg-[#F7F6F4]">
           <SpotsMap
             spots={filtered}
             selectedId={selected?.id ?? null}
@@ -185,7 +185,7 @@ export default function LearnPlacesPage() {
           {selected ? (
             <Link to={`/learn/places/${selected.slug}`} className="block px-3 py-3 font-semibold">
               {placeName(selected.title_en, selected.title_th)}
-              <span className="mt-1 block text-sm font-normal text-[#656e66]">
+              <span className="mt-1 block text-sm font-normal text-[#57524B]">
                 {placeName(selected.location_en, selected.location_th)}
               </span>
             </Link>
@@ -194,7 +194,7 @@ export default function LearnPlacesPage() {
       ) : null}
 
       {status === 'ready' && filtered.length === 0 ? (
-        <div className="mt-4 rounded-2xl bg-white p-4 text-sm leading-6">
+        <div className="mt-4 rounded-2xl bg-[#F7F6F4] p-4 text-sm leading-6">
           <p>{lang === 'th' ? 'ไม่พบมุมที่ตรงกับคำค้นหรือหมวดนี้' : 'No spots match that search or category.'}</p>
           <button
             type="button"
@@ -202,7 +202,7 @@ export default function LearnPlacesPage() {
               setChip('All')
               setQuery('')
             }}
-            className="mt-3 inline-flex min-h-11 items-center rounded-2xl bg-[#edf1eb] px-4 font-bold text-[#31594d]"
+            className="mt-3 inline-flex min-h-11 items-center rounded-full bg-[#F2F0ED] px-4 font-bold text-[#181614]"
           >
             {lang === 'th' ? 'ล้างตัวกรอง' : 'Clear filters'}
           </button>
@@ -213,11 +213,11 @@ export default function LearnPlacesPage() {
         <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {filtered.map((spot) => (
             <li key={spot.id}>
-              <Link to={`/learn/places/${spot.slug}`} className="block overflow-hidden rounded-2xl bg-white">
+              <Link to={`/learn/places/${spot.slug}`} className="block overflow-hidden rounded-2xl bg-[#F7F6F4]">
                 <SpotThumb spot={spot} lang={lang} />
                 <span className="block px-3 py-3">
                   <span className="block text-lg font-bold">{placeName(spot.title_en, spot.title_th)}</span>
-                  <span className="mt-1 block text-sm text-[#656e66]">{placeName(spot.location_en, spot.location_th)}</span>
+                  <span className="mt-1 block text-sm text-[#57524B]">{placeName(spot.location_en, spot.location_th)}</span>
                 </span>
               </Link>
             </li>

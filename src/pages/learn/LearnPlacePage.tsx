@@ -72,8 +72,8 @@ export default function LearnPlacePage() {
   if (!spot) {
     return (
       <section>
-        <h1 className="text-3xl font-bold">{lang === 'th' ? 'ไม่พบจุดนี้ใน Discover' : 'This spot is not in Discover'}</h1>
-        <Link to="/learn/places" className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#31594d] underline">
+        <h1 className="text-3xl font-bold">{lang === 'th' ? 'ไม่พบจุดถ่ายภาพนี้' : 'We could not find this photo spot'}</h1>
+        <Link to="/learn/places" className="mt-4 inline-flex min-h-11 items-center font-semibold text-[#181614] underline">
           {lang === 'th' ? 'กลับไปจุดหมายทั้งหมด' : 'All places'}
         </Link>
       </section>
@@ -93,14 +93,14 @@ export default function LearnPlacePage() {
 
   return (
     <article>
-      <Link to="/learn/places" className="text-sm font-semibold text-[#31594d]">
+      <Link to="/learn/places" className="text-sm font-semibold text-[#181614]">
         {lang === 'th' ? 'กลับไปจุดหมายทั้งหมด' : 'All places'}
       </Link>
-      <p className="mt-4 text-xs font-bold tracking-wide text-[#507064]">
-        {lang === 'th' ? 'บันทึกของพี่แสนใน photo_spots' : 'Saen’s photo_spots record'}
+      <p className="mt-4 text-xs font-bold tracking-wide text-[#57524B]">
+        {lang === 'th' ? 'บันทึกของพี่แสน' : 'Saen’s notes'}
       </p>
       <h1 className="mt-1 text-3xl font-bold">{placeName(spot.title_en, spot.title_th)}</h1>
-      <p className="mt-2 text-[#656e66]">{placeName(spot.location_en, spot.location_th)}</p>
+      <p className="mt-2 text-[#57524B]">{placeName(spot.location_en, spot.location_th)}</p>
       <div className="mt-4">
         <LearnSpotMedia spot={spot} lang={lang} />
       </div>
@@ -108,7 +108,7 @@ export default function LearnPlacePage() {
       {spot.categories.length > 0 ? (
         <ul className="mt-3 flex flex-wrap gap-2">
           {spot.categories.map((category) => (
-            <li key={category} className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#edf1eb] px-3 py-1 text-xs font-semibold text-[#31594d]">
+            <li key={category} className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-[#F2F0ED] px-3 py-1 text-xs font-semibold text-[#181614]">
               <LearnIcon icon={categoryIcon(category)} className="h-3.5 w-3.5" />
               {category}
             </li>
@@ -117,18 +117,18 @@ export default function LearnPlacePage() {
       ) : null}
       {tips ? (
         <LearnNote icon={Lightbulb} className="mt-4">
-          <span className="font-bold">{lang === 'th' ? 'คำแนะนำในคลัง: ' : 'Note in the library: '}</span>
+          <span className="font-bold">{lang === 'th' ? 'คำแนะนำ: ' : 'Tip: '}</span>
           {tips}
         </LearnNote>
       ) : null}
       {warnings ? (
         <LearnNote icon={TriangleAlert} className="mt-3" iconClassName="text-[#8a5a12]">
-          <span className="font-bold">{lang === 'th' ? 'ข้อควรระวังในคลัง: ' : 'Caution stored in the library: '}</span>
+          <span className="font-bold">{lang === 'th' ? 'ข้อควรระวัง: ' : 'Take care: '}</span>
           {warnings}
         </LearnNote>
       ) : null}
       {facts.length > 0 ? (
-        <ul className="mt-4 space-y-2 text-[#3d4a43]">
+        <ul className="mt-4 space-y-2 text-[#181614]">
           {facts.map((fact) => (
             <li key={fact.text}>
               <LearnNote icon={fact.icon}>{fact.text}</LearnNote>
@@ -136,36 +136,36 @@ export default function LearnPlacePage() {
           ))}
         </ul>
       ) : null}
-      <LearnNote icon={Info} className="mt-3 text-xs leading-5 text-[#757a73]" iconClassName="text-[#757a73]">
+      <LearnNote icon={Info} className="mt-3 text-xs leading-5 text-[#57524B]" iconClassName="text-[#57524B]">
         {lang === 'th'
-          ? 'ข้อความด้านบนคือข้อมูลในคลัง ไม่ใช่เวลาเปิดทำการ ราคา หรือตารางเดินทางปัจจุบัน'
-          : 'The notes above are the library record, not current opening hours, prices, or timetables.'}
+          ? 'ข้อมูลนี้ไม่ใช่เวลาเปิดทำการ ราคา หรือตารางเดินทางปัจจุบัน เช็กอีกครั้งก่อนไป'
+          : 'These notes are not current opening hours, prices, or timetables. Check again before you go.'}
       </LearnNote>
       {spot.mapsUrl ? (
-        <a href={spot.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-[#31594d] underline">
+        <a href={spot.mapsUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex min-h-11 items-center gap-2 font-semibold text-[#181614] underline">
           <MapPin className="h-4 w-4" aria-hidden />
           {lang === 'th' ? 'เปิดพิกัดที่บันทึกไว้ในแผนที่' : 'Open the saved pin in Maps'}
         </a>
       ) : null}
       <div className="mt-4 flex flex-wrap gap-3">
         {spot.linked_trip_code || spot.related_trip_code ? (
-          <Link to={spot.tripHref} className="inline-flex min-h-11 items-center rounded-2xl bg-[#31594d] px-4 font-bold text-white">
+          <Link to={spot.tripHref} className="inline-flex min-h-11 items-center rounded-full bg-[#181614] px-4 font-bold text-white">
             {lang === 'th' ? 'ดูทริปที่เชื่อมกับจุดนี้' : 'Open the linked trip'}
           </Link>
         ) : null}
       </div>
 
       <section className="mt-8">
-        <h2 className="text-lg font-bold">{lang === 'th' ? 'คู่มือวางแผนของแอป' : 'Planning guides in this app'}</h2>
-        <p className="mt-1 text-sm text-[#656e66]">
+        <h2 className="text-lg font-bold">{lang === 'th' ? 'คู่มือวางแผน' : 'Planning guides'}</h2>
+        <p className="mt-1 text-sm text-[#57524B]">
           {lang === 'th'
-            ? 'ส่วนนี้ไม่ใช่คำบรรยายของจุดถ่ายภาพ เป็นวิธีวางแผนทั่วไป และแหล่งทางการอยู่ท้ายคู่มือที่เกี่ยวข้อง'
-            : 'This section is not the spot description. It is the general planning method. Official sources sit at the end of the matching guide.'}
+            ? 'อ่านก่อนจองตั๋วหรือที่พัก'
+            : 'Read these before you book a fare or a stay.'}
         </p>
         <ul className="mt-3 space-y-2">
           {LEARN_GUIDES.map((guide) => (
             <li key={guide.slug}>
-              <Link to={`/learn/guides/${guide.slug}`} className="font-semibold text-[#31594d] underline">
+              <Link to={`/learn/guides/${guide.slug}`} className="font-semibold text-[#181614] underline">
                 {learnText(guide.title, lang)}
               </Link>
             </li>

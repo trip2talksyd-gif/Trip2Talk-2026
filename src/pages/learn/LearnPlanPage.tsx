@@ -85,9 +85,9 @@ export default function LearnPlanPage() {
         <LearnIcon icon={NAV_ICONS['/learn/plan']} />
         {lang === 'th' ? 'วางแผนเที่ยวเอง' : 'Plan the trip yourself'}
       </h1>
-      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#656e66]">
+      <p className="mt-2 max-w-2xl text-sm leading-6 text-[#57524B]">
         {lang === 'th'
-          ? 'แผ่นนี้ช่วยจัดแผนส่วนตัวก่อนเดินทาง เก็บในเบราว์เซอร์เครื่องนี้เท่านั้น และไม่ส่งข้อมูลไปเซิร์ฟเวอร์'
+          ? 'แผนนี้เก็บในเครื่องของคุณเท่านั้น'
           : 'This sheet is your own plan before you travel. It stays in this browser only and is not sent to a server.'}
       </p>
       <p className="mt-2 text-sm font-semibold" role="status">
@@ -110,7 +110,7 @@ export default function LearnPlanPage() {
       <TripPreviewPanel lang={lang} />
 
       {place && coverSrc ? (
-        <figure className="mt-4 overflow-hidden rounded-2xl bg-[#e7e4dc]">
+        <figure className="mt-4 overflow-hidden rounded-2xl bg-[#E4E1DC]">
           <img
             src={coverSrc}
             alt={`${placeName(place.title_en, place.title_th)}, ${placeName(place.location_en, place.location_th)}`}
@@ -125,7 +125,6 @@ export default function LearnPlanPage() {
         status={status}
         lang={lang}
         selectedSlug={plan.placeSlug}
-        coverSrc={coverSrc}
         onSelect={(placeSlug) => setPlan((prev) => ({ ...prev, placeSlug }))}
       />
 
@@ -139,7 +138,7 @@ export default function LearnPlanPage() {
           const placeSlug = event.target.value
           setPlan((prev) => ({ ...prev, placeSlug }))
         }}
-        className="mt-1 min-h-11 w-full rounded-2xl border border-[#e1ded5] bg-white px-3 text-base"
+        className="mt-1 min-h-11 w-full rounded-2xl border border-[#E4E1DC] bg-white px-3 text-base"
       >
         <option value="">{lang === 'th' ? 'ยังไม่เลือก' : 'Not chosen yet'}</option>
         {spots.map((item) => (
@@ -151,14 +150,14 @@ export default function LearnPlanPage() {
       {missingSavedPlace ? (
         <p className="mt-2 text-sm leading-6 text-[#775e3e]">
           {lang === 'th'
-            ? 'จุดหมายที่บันทึกไว้ไม่อยู่ในคลังตอนนี้'
-            : 'The saved place is not in the library right now.'}
+            ? 'ตอนนี้ไม่พบจุดหมายที่บันทึกไว้'
+            : 'The saved place could not be found right now.'}
         </p>
       ) : null}
       {place ? (
         <Link
           to={`/learn/places/${place.slug}`}
-          className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#31594d] underline"
+          className="mt-2 inline-flex min-h-11 items-center font-semibold text-[#181614] underline"
         >
           {lang === 'th'
             ? `เปิดหน้า${placeName(place.title_en, place.title_th)}`
@@ -170,8 +169,8 @@ export default function LearnPlanPage() {
         <div className="mt-4">
           <p className="mb-2 text-sm font-bold">
             {lang === 'th'
-              ? `วิดีโอจากคลัง: ${placeName(place.title_en, place.title_th)}`
-              : `Library video: ${placeName(place.title_en, place.title_th)}`}
+              ? `วิดีโอ: ${placeName(place.title_en, place.title_th)}`
+              : `Video: ${placeName(place.title_en, place.title_th)}`}
           </p>
           <video
             key={videoSrc}
@@ -190,7 +189,7 @@ export default function LearnPlanPage() {
           href={externalVideo}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#31594d] underline"
+          className="mt-3 inline-flex min-h-11 items-center font-semibold text-[#181614] underline"
         >
           {lang === 'th' ? 'เปิดวิดีโอของจุดหมายนี้' : 'Open this place’s video'}
         </a>
@@ -225,11 +224,11 @@ export default function LearnPlanPage() {
         <button
           type="button"
           onClick={() => setDialog('plan')}
-          className="inline-flex min-h-11 items-center rounded-2xl bg-[#edf1eb] px-4 font-bold text-[#31594d]"
+          className="inline-flex min-h-11 items-center rounded-full bg-[#F2F0ED] px-4 font-bold text-[#181614]"
         >
           {lang === 'th' ? 'ล้างแผนนี้' : 'Clear this plan'}
         </button>
-        <Link to="/learn/guides" className="inline-flex min-h-11 items-center rounded-2xl bg-[#edf1eb] px-4 font-bold text-[#31594d]">
+        <Link to="/learn/guides" className="inline-flex min-h-11 items-center rounded-full bg-[#F2F0ED] px-4 font-bold text-[#181614]">
           {lang === 'th' ? 'เปิดคู่มือ' : 'Open the guides'}
         </Link>
       </div>

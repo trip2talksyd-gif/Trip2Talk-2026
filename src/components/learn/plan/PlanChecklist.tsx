@@ -38,11 +38,11 @@ export default function PlanChecklist({
   return (
     <fieldset className="mt-6 space-y-3">
       <legend className="text-sm font-bold">{lang === 'th' ? 'เช็กลิสต์เตรียมตัว' : 'Prep checklist'}</legend>
-      <p className="text-sm font-semibold text-[#31594d]">
+      <p className="text-sm font-semibold text-[#181614]">
         {lang === 'th' ? `${done} จาก ${total} ข้อ` : `${done} of ${total}`}
       </p>
-      <div className="h-1.5 overflow-hidden rounded-full bg-[#e7e4db]" aria-hidden>
-        <div className="h-full rounded-full bg-[#2563eb] transition-[width] duration-300" style={{ width: `${pct}%` }} />
+      <div className="h-1.5 overflow-hidden rounded-full bg-[#E4E1DC]" aria-hidden>
+        <div className="h-full rounded-full bg-[#181614] transition-[width] duration-300" style={{ width: `${pct}%` }} />
       </div>
       {PLAN_ITEMS.map((item) => (
         <CheckRow
@@ -55,7 +55,7 @@ export default function PlanChecklist({
       ))}
       <ul className="space-y-3">
         {customChecks.map((item, index) => (
-          <li key={item.id} className="rounded-2xl bg-white px-3 py-3">
+          <li key={item.id} className="rounded-2xl bg-[#F7F6F4] px-3 py-3">
             <div className="flex items-start gap-3">
               <CheckBox
                 checked={item.done}
@@ -64,7 +64,7 @@ export default function PlanChecklist({
                   onCustom(customChecks.map((row) => (row.id === item.id ? { ...row, done: checked } : row)))
                 }
               />
-              <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#e8f0ff] text-[#2563eb]">
+              <span className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#F2F0ED] text-[#181614]">
                 <UserRound className="h-4 w-4" aria-hidden />
               </span>
               <label className="block min-w-0 flex-1 text-sm font-bold" htmlFor={`custom-${item.id}`}>
@@ -77,14 +77,14 @@ export default function PlanChecklist({
                     const label = event.target.value.slice(0, 160)
                     onCustom(customChecks.map((row) => (row.id === item.id ? { ...row, label } : row)))
                   }}
-                  className="mt-1 min-h-11 w-full rounded-2xl border border-[#e1ded5] bg-[#faf9f5] px-3 text-base font-normal"
+                  className="mt-1 min-h-11 w-full rounded-2xl border border-[#E4E1DC] bg-[#ffffff] px-3 text-base font-normal"
                 />
               </label>
             </div>
             <button
               type="button"
               onClick={() => onCustom(customChecks.filter((row) => row.id !== item.id))}
-              className="mt-2 inline-flex min-h-11 items-center rounded-2xl bg-[#edf1eb] px-3 text-sm font-bold text-[#31594d]"
+              className="mt-2 inline-flex min-h-11 items-center rounded-full bg-[#F2F0ED] px-3 text-sm font-bold text-[#181614]"
             >
               {lang === 'th' ? `ลบรายการส่วนตัว ${index + 1}` : `Delete personal item ${index + 1}`}
             </button>
@@ -96,14 +96,14 @@ export default function PlanChecklist({
           type="button"
           disabled={customChecks.length >= MAX_CUSTOM}
           onClick={() => onCustom([...customChecks, { id: planId(), label: '', done: false }])}
-          className="inline-flex min-h-11 items-center rounded-2xl bg-[#f4b836] px-4 font-bold text-[#1c2a26] disabled:opacity-50"
+          className="inline-flex min-h-11 items-center rounded-full bg-[#F7C52E] px-4 font-bold text-[#181614] disabled:opacity-50"
         >
           {lang === 'th' ? 'เพิ่มรายการส่วนตัว' : 'Add a personal item'}
         </button>
         <button
           type="button"
           onClick={onClearRequest}
-          className="inline-flex min-h-11 items-center rounded-2xl bg-[#edf1eb] px-4 font-bold text-[#31594d]"
+          className="inline-flex min-h-11 items-center rounded-full bg-[#F2F0ED] px-4 font-bold text-[#181614]"
         >
           {lang === 'th' ? 'ล้างเครื่องหมายทั้งหมด' : 'Clear all marks'}
         </button>
@@ -125,19 +125,19 @@ function CheckRow({
 }) {
   return (
     <label
-      className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl bg-white px-3 py-3 text-sm leading-6 transition active:scale-[0.99] ${
-        checked ? 'shadow-[inset_3px_0_0_#2563eb]' : ''
+      className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-2xl bg-[#F7F6F4] px-3 py-3 text-sm leading-6 transition active:scale-[0.99] ${
+        checked ? 'shadow-[inset_3px_0_0_#181614]' : ''
       }`}
     >
       <CheckBox checked={checked} label={label} onChange={onChange} />
       <span
         className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl transition duration-200 ${
-          checked ? 'scale-105 bg-[#2563eb] text-white' : 'bg-[#e8f0ff] text-[#2563eb]'
+          checked ? 'scale-105 bg-[#181614] text-white' : 'bg-[#F2F0ED] text-[#181614]'
         }`}
       >
         <Icon className="h-4 w-4" aria-hidden />
       </span>
-      <span className={checked ? 'text-[#1c2a26]' : ''}>{label}</span>
+      <span className={checked ? 'text-[#181614]' : ''}>{label}</span>
     </label>
   )
 }
@@ -160,7 +160,7 @@ function CheckBox({
         aria-label={label}
         onChange={(event) => onChange(event.target.checked)}
       />
-      <span className="pointer-events-none grid h-7 w-7 place-items-center rounded-[8px] border-2 border-[#2563eb] bg-white text-transparent transition duration-200 peer-checked:scale-105 peer-checked:bg-[#2563eb] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#2563eb] peer-focus-visible:ring-offset-2">
+      <span className="pointer-events-none grid h-7 w-7 place-items-center rounded-full border-2 border-[#181614] bg-white text-transparent transition duration-200 peer-checked:scale-105 peer-checked:bg-[#181614] peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-[#181614] peer-focus-visible:ring-offset-2">
         <Check className="h-4 w-4" strokeWidth={3} />
       </span>
     </span>

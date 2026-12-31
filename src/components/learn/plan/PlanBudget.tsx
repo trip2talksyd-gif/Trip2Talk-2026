@@ -36,7 +36,7 @@ export default function PlanBudget({
   return (
     <fieldset className="mt-6">
       <legend className="text-sm font-bold">{lang === 'th' ? 'งบที่กรอกเอง' : 'Your own budget'}</legend>
-      <p className="mt-2 text-sm leading-6 text-[#656e66]">
+      <p className="mt-2 text-sm leading-6 text-[#57524B]">
         {lang === 'th'
           ? 'ผลรวมคำนวณจากตัวเลขที่คุณกรอกเอง ไม่ใช่ใบเสนอราคาจาก Trip2Talk และไม่ใช่ราคาอ้างอิง'
           : 'The total is calculated from numbers you type. It is not a Trip2Talk quote and not a reference price.'}
@@ -48,7 +48,7 @@ export default function PlanBudget({
         id="plan-currency"
         value={currency}
         onChange={(event) => onCurrency(event.target.value as PlanCurrency)}
-        className="mt-1 min-h-11 w-full rounded-2xl border border-[#e1ded5] bg-white px-3 text-base"
+        className="mt-1 min-h-11 w-full rounded-2xl border border-[#E4E1DC] bg-white px-3 text-base"
       >
         {PLAN_CURRENCIES.map((code) => (
           <option key={code} value={code}>
@@ -65,12 +65,12 @@ export default function PlanBudget({
               inputMode="decimal"
               value={budget[key]}
               onChange={(event) => onBudget({ ...budget, [key]: sanitizeMoneyInput(event.target.value) })}
-              className="mt-1 min-h-11 w-full rounded-2xl border border-[#e1ded5] bg-white px-3 text-base font-normal"
+              className="mt-1 min-h-11 w-full rounded-2xl border border-[#E4E1DC] bg-white px-3 text-base font-normal"
             />
           </label>
         ))}
       </div>
-      <p className="mt-4 rounded-2xl bg-[#31594d] px-4 py-3 text-lg font-bold text-white">
+      <p className="mt-4 rounded-full bg-[#181614] px-4 py-3 text-lg font-bold text-white">
         {lang === 'th' ? 'รวมงบที่กรอก' : 'Total you entered'} {formatPlanTotal(total, currency, lang)}
       </p>
     </fieldset>

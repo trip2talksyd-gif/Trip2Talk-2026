@@ -19,7 +19,7 @@ export default function LearnSpotMedia({
   const directVideo = video.length > 0 && !/youtube|youtu\.be|vimeo/i.test(video)
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#e7e4dc]">
+    <div className="overflow-hidden rounded-2xl bg-[#E4E1DC]">
       {poster ? (
         <img src={poster} alt={alt} className="aspect-[4/3] w-full object-cover" loading="lazy" decoding="async" />
       ) : null}
@@ -40,14 +40,14 @@ export default function LearnSpotMedia({
           href={video}
           target="_blank"
           rel="noopener noreferrer"
-          className="block px-3 py-3 text-sm font-semibold text-[#31594d] underline"
+          className="block px-3 py-3 text-sm font-semibold text-[#181614] underline"
         >
           {lang === 'th' ? `เปิดวิดีโอของ ${placeName(spot.title_en, spot.title_th)}` : `Open the video for ${placeName(spot.title_en, spot.title_th)}`}
         </a>
       ) : null}
       {!poster && !video ? (
-        <p className="px-3 py-6 text-sm text-[#656e66]">
-          {lang === 'th' ? 'จุดนี้ยังไม่มีรูปหรือวิดีโอในคลัง' : 'This spot has no photo or video in the library yet.'}
+        <p className="px-3 py-6 text-sm text-[#57524B]">
+          {lang === 'th' ? 'จุดนี้ยังไม่มีรูปหรือวิดีโอ' : 'This spot has no photo or video yet.'}
         </p>
       ) : null}
     </div>
