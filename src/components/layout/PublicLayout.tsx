@@ -47,17 +47,21 @@ export default function PublicLayout() {
       <header
         className={
           onHome
-            ? 'absolute inset-x-0 top-0 z-50 border-b border-white/15 bg-black/30 pt-[env(safe-area-inset-top)] text-white shadow-[inset_0_1px_0_rgba(255,255,255,.18)] backdrop-blur-md'
+            ? 'z-50 shrink-0 bg-[#181614] pt-[env(safe-area-inset-top)] text-white home-bar'
             : 'z-50 shrink-0 border-b border-line bg-card/95 pt-[env(safe-area-inset-top)] backdrop-blur'
         }
       >
-        <div className="mx-auto flex max-w-[1280px] items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-10 lg:py-[18px]">
+        <div
+          className={`mx-auto flex items-center justify-between gap-3 px-4 sm:px-6 ${
+            onHome ? 'max-w-5xl py-2' : 'max-w-[1280px] py-3 lg:px-10 lg:py-[18px]'
+          }`}
+        >
           <Link
             to="/"
             className={`flex min-w-0 items-center gap-2 font-thai text-base font-bold sm:gap-2.5 sm:text-lg ${onHome ? 'text-white' : 'text-teal-800'}`}
           >
             <BrandLogo
-              size="xl"
+              size={onHome ? 'md' : 'xl'}
               tone={onHome ? 'dark' : 'light'}
               withWordmark
               decorative
@@ -66,6 +70,11 @@ export default function PublicLayout() {
           </Link>
 
           <nav className="hidden flex-1 items-center justify-center gap-6 lg:flex">
+            {onHome ? (
+              <Link to="/learn" className="whitespace-nowrap text-[16px] font-medium leading-snug text-white/85 hover:text-white">
+                {lang === 'th' ? 'วางแผนเที่ยวเอง' : 'Plan your own'}
+              </Link>
+            ) : null}
             {desktopNavOrder
               .map((to) => menuLinks.find((l) => l.to === to))
               .filter((l): l is (typeof menuLinks)[number] => Boolean(l))
@@ -75,10 +84,10 @@ export default function PublicLayout() {
                   to={to}
                   end={to === '/'}
                   className={({ isActive }) =>
-                    `text-[12.5px] font-semibold leading-snug transition-colors ${
+                    `${onHome ? 'whitespace-nowrap text-[16px] font-medium' : 'text-[12.5px] font-semibold'} leading-snug transition-colors ${
                       onHome
                         ? isActive
-                          ? 'text-[#ffe14a]'
+                          ? 'text-[#F7C52E]'
                           : 'text-white/85 hover:text-white'
                         : isActive
                           ? 'text-teal-700'
@@ -106,7 +115,7 @@ export default function PublicLayout() {
                 className={`rounded-full px-2.5 py-1 transition-colors ${
                   lang === 'en'
                     ? onHome
-                      ? 'bg-white text-[#14221c]'
+                      ? 'bg-white text-[#181614]'
                       : 'bg-teal-500 text-cream'
                     : onHome
                       ? 'text-white'
@@ -122,7 +131,7 @@ export default function PublicLayout() {
                 className={`rounded-full px-2.5 py-1 transition-colors ${
                   lang === 'th'
                     ? onHome
-                      ? 'bg-white text-[#14221c]'
+                      ? 'bg-white text-[#181614]'
                       : 'bg-teal-500 text-cream'
                     : onHome
                       ? 'text-white'
@@ -158,7 +167,7 @@ export default function PublicLayout() {
                 to="/trips"
                 className={
                   onHome
-                    ? 'inline-flex min-h-10 items-center rounded-full bg-[#ffe14a] px-4 text-[13px] font-bold text-[#14221c]'
+                    ? 'inline-flex min-h-10 items-center rounded-full bg-[#F7C52E] px-4 text-[13px] font-bold text-[#181614]'
                     : 'nav-cta !px-5 !py-2.5 !text-[11.5px]'
                 }
               >
@@ -177,17 +186,15 @@ export default function PublicLayout() {
           </div>
         </div>
 
-        <Link
-          to="/learn"
-          className={`flex min-h-11 items-center justify-center gap-2 px-4 text-sm font-bold ${
-            onHome
-              ? 'border-t border-white/15 bg-white/10 text-white backdrop-blur-xl'
-              : 'bg-[#31594d] text-white'
-          }`}
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden />
-          {t('nav.backToApp')}
-        </Link>
+        {onHome ? null : (
+          <Link
+            to="/learn"
+            className="flex min-h-11 items-center justify-center gap-2 bg-[#31594d] px-4 text-sm font-bold text-white"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden />
+            {t('nav.backToApp')}
+          </Link>
+        )}
 
         {menuOpen && (
           <nav className="max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-t border-line bg-card px-4 py-3 pb-24 lg:hidden">

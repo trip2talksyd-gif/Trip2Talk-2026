@@ -223,7 +223,7 @@ export const HOME_TRIPS = {
   } as HiHeading,
   sub: { en: 'Small groups, a pro photographer on every trip.', th: 'กลุ่มเล็ก มีช่างภาพมืออาชีพทุกทริป' } as Bi,
   from: { en: 'From', th: 'เริ่มต้น' } as Bi,
-  seatsLeft: { en: '{n} seats left', th: 'เหลือ {n} ที่' } as Bi,
+  seatsLeft: { en: 'Seats left: {n}', th: 'เหลือ {n} ที่' } as Bi,
   full: { en: 'Full — join waitlist', th: 'เต็มแล้ว · ลงชื่อรอ' } as Bi,
   dateTba: { en: 'Dates on request', th: 'สอบถามวันเดินทาง' } as Bi,
   view: { en: 'Dates & price', th: 'ดูวันว่างและราคา' } as Bi,
