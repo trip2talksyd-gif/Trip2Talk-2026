@@ -1,0 +1,17 @@
+/* หน้าแรก: ชุดเดียวกับ /learn ฟอนต์ Prompt ตัวใหญ่ อ่านง่าย (เฉพาะใต้ .home-mag) */
+.home-mag.home-mag,
+.home-mag.home-mag :is(h1, h2, h3, [lang], .font-serif, .font-thai, .font-display, .font-mono) {
+  font-family: Prompt, Kanit, sans-serif !important;
+  letter-spacing: normal;
+}
+.home-mag.home-mag :is(h1, h2, h3) {
+  font-weight: 600;
+  text-wrap: balance;
+}
+.home-bar.home-bar * { font-family: Prompt, Kanit, sans-serif !important; }
+.home-mag :focus-visible { outline: 2px solid #c99700; outline-offset: 3px; }
+.home-mag .home-btn-ghost { min-height: 54px; border: 0; background: #181614; color: #fff; padding: 0 1.75rem; font-size: 1.0625rem; font-weight: 600; }
+.home-mag .home-btn-primary { min-height: 54px; background: #f7c52e; color: #181614; padding: 0 1.75rem; font-size: 1.125rem; font-weight: 600; box-shadow: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-mag *, .home-mag *::before, .home-mag *::after { animation: none !important; transition: none !important; }
+}

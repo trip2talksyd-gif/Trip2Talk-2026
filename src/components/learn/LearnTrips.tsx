@@ -4,42 +4,12 @@ import type { LearnLang } from '../../content/travelLearn'
 import { getHeroPhotoForTrip, getPreviewPhotoForTrip, photoThumbSrc } from '../../data/galleryPhotos'
 import { sydneyToday } from '../../lib/departureCountdown'
 import { fetchAllTours, isListedPriceHidden, seatsRemaining } from '../../lib/toursApi'
+import { tripDateRange } from '../../lib/tripDates'
 import type { Tour } from '../../types/tour'
+import CoverFallback from '../trips/CoverFallback'
 
 const DAY = 86_400_000
 const utc = (iso: string) => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`)
-
-/** 16–18 มี.ค. 2027 (ปี ค.ศ. ให้ตรงกับตั๋วเครื่องบิน) */
-function tripDates(tour: Tour, lang: LearnLang): string {
-  if (!tour.departure_date) return ''
-  const start = new Date(utc(tour.departure_date))
-  const end = new Date(start.getTime() + (Math.max(1, tour.duration_days ?? 1) - 1) * DAY)
-  return new Intl.DateTimeFormat(lang === 'th' ? 'th-TH-u-ca-gregory' : 'en-AU', {
-    day: 'numeric',
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  })
-    .formatRange(start, end)
-    .replace(/ค\.ศ\.\s*/g, '')
-}
-
-/** ถ้ารูปปกโหลดไม่ได้ ลองรูปถัดไปของทริปเดียวกัน จนหมดแล้วเหลือพื้นสีเข้ม */
-function TripCover({ sources }: { sources: string[] }) {
-  const [at, setAt] = useState(0)
-  if (!sources[at]) return null
-  return (
-    <img
-      key={sources[at]}
-      src={sources[at]}
-      alt=""
-      onError={() => setAt((n) => n + 1)}
-      className="absolute inset-0 h-full w-full object-cover transition-transform duration-1000 group-hover:scale-105"
-      loading="lazy"
-      decoding="async"
-    />
-  )
-}
 
 export default function LearnTrips({ lang }: { lang: LearnLang }) {
   const [tours, setTours] = useState<Tour[]>([])
@@ -83,7 +53,7 @@ export default function LearnTrips({ lang }: { lang: LearnLang }) {
                   to={`/trips/${tour.trip_code}`}
                   className="group relative flex min-h-[400px] flex-col justify-end overflow-hidden rounded-[32px] bg-[#181614] p-5 text-white"
                 >
-                  <TripCover sources={covers} />
+                  <CoverFallback sources={covers} />
                   <span className="absolute inset-0 bg-gradient-to-t from-[#120e0a]/90 via-[#120e0a]/30 via-45% to-transparent" />
                   <span className="absolute right-4 top-4 rounded-full bg-[#181614]/60 px-4 py-1.5 font-medium backdrop-blur">
                     {lang === 'th' ? `อีก ${days} วัน` : `In ${days} days`}
@@ -93,7 +63,7 @@ export default function LearnTrips({ lang }: { lang: LearnLang }) {
                     {lang === 'th' ? tour.name_th || tour.name_en : tour.name_en || tour.name_th}
                   </span>
                   <span className="relative mt-2 flex flex-wrap items-baseline justify-between gap-x-3">
-                    <span>{tripDates(tour, lang)}</span>
+                    <span>{tripDateRange(tour, lang)}</span>
                     <span className="text-lg font-semibold text-[#F7C52E]">
                       {lang === 'th' ? 'เริ่ม' : 'From'} ${Math.round(tour.price_aud).toLocaleString('en-AU')}
                     </span>

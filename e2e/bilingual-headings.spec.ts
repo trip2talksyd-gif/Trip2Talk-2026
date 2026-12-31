@@ -4,6 +4,7 @@
  * - English display type is Bricolage Grotesque (`.font-display`) on its own node.
  * - Thai display type is Kanit (`.font-serif`) on a sibling with
  *   lang="th". Nesting Thai under the Latin display font corrupts vowel/tone marks.
+ * - The homepage and /learn use Prompt for both languages (it has Thai and Latin glyphs).
  * - Both languages stay in the DOM and visible. The EN/TH nav pill only
  *   swaps which line is primary (order + emphasis), never hides a language.
  * - Chrome strings that use t() (e.g. Book Now / จองเลย) do switch fully.
@@ -82,8 +83,8 @@ test.describe('bilingual headings', () => {
     await readyFonts(page)
     const thFont = await fontFamily(h1.locator('[lang="th"]'))
     const enFont = await fontFamily(h1.locator('[lang="en"]'))
-    expect(thFont).toMatch(/Kanit/i)
-    expect(enFont).toMatch(/Bricolage/i)
+    expect(thFont).toMatch(/^Prompt/i)
+    expect(enFont).toMatch(/^Prompt/i)
   })
 
   test('homepage no longer renders Capture Moments or the old 101 Frames hero', async ({ page }) => {
@@ -93,7 +94,7 @@ test.describe('bilingual headings', () => {
     await expect(page.getByRole('heading', { name: '101 Frames' })).toHaveCount(0)
   })
 
-  test('home hero Thai stays Kanit when TH is primary', async ({ page }) => {
+  test('home hero Thai uses Prompt when TH is primary', async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem('trip2talk_lang', 'th')
     })
@@ -110,7 +111,7 @@ test.describe('bilingual headings', () => {
     await expect.poll(order).toEqual(['th', 'en'])
     await readyFonts(page)
     const thFont = await fontFamily(root.locator('[lang="th"]'))
-    expect(thFont, `Thai font-family was: ${thFont}`).toMatch(/Kanit/i)
+    expect(thFont, `Thai font-family was: ${thFont}`).toMatch(/^Prompt/i)
     expect(thFont, `Thai must not inherit Bricolage: ${thFont}`).not.toMatch(/Bricolage/i)
   })
 

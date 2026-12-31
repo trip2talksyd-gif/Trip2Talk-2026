@@ -53,15 +53,17 @@ export default function ShareButton({ tone = 'header' }: Props) {
       }
     >
       <Share2 className="h-4 w-4 shrink-0" aria-hidden />
-      <BiDisplayHeading
-        as="span"
-        thAs="span"
-        className={`text-left leading-none ${isHero ? 'hidden md:block' : 'hidden sm:block'}`}
-        en="Share"
-        th="แชร์"
-        enClassName={`text-[10px] font-semibold leading-none ${isHero ? 'text-white' : 'text-teal-dark'}`}
-        thClassName={`mt-0.5 text-[9px] leading-snug ${isHero ? 'text-white/70' : 'text-ink-soft'}`}
-      />
+      {isHero ? null : (
+        <BiDisplayHeading
+          as="span"
+          thAs="span"
+          className="text-left leading-none hidden sm:block"
+          en="Share"
+          th="แชร์"
+          enClassName="text-[10px] font-semibold leading-none text-teal-dark"
+          thClassName="mt-0.5 text-[9px] leading-snug text-ink-soft"
+        />
+      )}
     </button>
   )
 }
